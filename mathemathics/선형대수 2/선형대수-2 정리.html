@@ -363,6 +363,10 @@
     <li><a href="#c18">Class 18 · The Spectral Theorem</a></li>
     <li><div id="nav-section-label">복소수로의 일반화</div></li>
     <li><a href="#c19">Class 19 · Schur's Theorem (Complex/General)</a></li>
+    <li><div id="nav-section-label">이차형식</div></li>
+    <li><a href="#c20">Class 20 · Quadratic Forms</a></li>
+    <li><div id="nav-section-label">특이값 분해</div></li>
+    <li><a href="#c21">Class 21 · Singular Value Decomposition</a></li>
   </ul>
 </nav>
 
@@ -370,7 +374,7 @@
 <main id="main">
 
   <h1 class="page-title">선형대수 2 공부 노트</h1>
-  <p class="page-subtitle">Class #1~12 · 교재 핸드아웃 기반 정리 (자료가 추가되는 대로 계속 보강됩니다)</p>
+  <p class="page-subtitle">Class #1~21 · 교재 핸드아웃 기반 정리 (자료가 추가되는 대로 계속 보강됩니다)</p>
 
   <!-- ────────── CLASS 1 ────────── -->
   <div class="section" id="c1">
@@ -3436,9 +3440,457 @@
         <p>복소 고유벡터는 실수 고유벡터보다 자유도가 하나 더 있다 — 길이를 $1$로 고정해도, 임의의 단위크기 복소수($e^{i\theta}$, "위상")를 곱한 벡터도 똑같이 유효한 단위 고유벡터다(실수에서는 $\pm1$ 두 가지뿐이었다). 그래서 교재의 답과 스스로 계산한 답이 위상만 다르게 나올 수 있다 — 이는 오류가 아니다.</p>
       </div>
 
+      <div class="practice-section">
+        <div class="practice-label">📝 Practice Problems #24 · Spectral Decomposition &amp; Complex Inner Product (영어 원문)</div>
+
+        <div class="practice-item">
+          <div class="q-num">Problem 1</div>
+          <div class="q-body"><p>Suppose $A$ is a real symmetric $2\times2$ matrix with eigenvalues $2$ and $-1$. Draw the vector $Ay$ where the vectors $y$ and an eigenvector (not normalized) corresponding to $2$ is $(1,2)$. Sketch a random vector $y$ and its image $Ay$. Then, give the image of a unit circle under the mapping $T(x)=Ax$.</p></div>
+          <div class="toggle-row">
+            <details class="hint-detail">
+              <summary>💡 힌트 보기</summary>
+              <div class="toggle-body"><p>Class 18의 스펙트럼 분해 $A=\lambda_1u_1u_1^T+\lambda_2u_2u_2^T$를 쓰면, $Ay$는 "각 고유방향 성분을 그 고유값만큼 늘인 것"이 된다. 실대칭행렬이므로 두 고유벡터는 서로 <strong>직교</strong>함에 주목하라.</p></div>
+            </details>
+            <details class="sol-detail">
+              <summary>✅ 완전한 해설 보기</summary>
+              <div class="toggle-body">
+                <p><strong>고유방향 정하기:</strong> $\lambda_1=2$의 고유벡터가 $(1,2)$이고, $A$가 실대칭이므로 $\lambda_2=-1$의 고유벡터는 이에 <strong>직교</strong>해야 한다(Class 18). 따라서 $(-2,1)$ 방향이다. 정규화하면</p>
+                $$u_1=\frac{1}{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix},\qquad u_2=\frac{1}{\sqrt5}\begin{bmatrix}-2\\1\end{bmatrix}$$
+                <p><strong>$Ay$ 작도법:</strong> 임의의 $y$를 두 직교방향으로 분해한다 — $y=c_1u_1+c_2u_2$ (여기서 $c_i=y\cdot u_i$, Class 11의 직교기저 좌표공식). 그러면</p>
+                $$Ay=2c_1u_1+(-1)c_2u_2 = 2c_1u_1-c_2u_2$$
+                <p>즉 $y$를 두 고유축에 정사영한 뒤, <strong>$u_1$ 방향 성분은 $2$배로 늘이고, $u_2$ 방향 성분은 길이는 그대로 두되 방향을 뒤집는다</strong>($-1$배). 이 두 벡터를 더한 것이 $Ay$이다.</p>
+                <p><strong>단위원의 상:</strong> 단위원 위의 점을 $x=\cos\theta\,u_1+\sin\theta\,u_2$로 쓰면($u_1,u_2$가 정규직교이므로 이것이 단위원이다),</p>
+                $$T(x)=Ax=2\cos\theta\,u_1-\sin\theta\,u_2$$
+                <p>따라서 상(image)은 <strong>$u_1$ 축 방향 반지름 $2$, $u_2$ 축 방향 반지름 $1$인 타원</strong>이다. 장축은 $(1,2)$ 방향, 단축은 $(-2,1)$ 방향에 놓인다.</p>
+                <p style="color:#555;">👉 일반적으로 실대칭행렬은 단위원(구)을 <strong>고유벡터 방향을 축으로 하고 반지름이 $|\lambda_i|$인 타원</strong>으로 보낸다. 음의 고유값은 그 축 방향으로 뒤집기를 추가할 뿐 타원의 모양은 $|\lambda|$가 결정한다.</p>
+                <p style="color:#888;font-style:italic;margin-top:10px;">원문(Hint): "Sketch it using Spectral decomposition and projection onto $W_i$."</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="practice-item">
+          <div class="q-num">Problem 2</div>
+          <div class="q-body">
+            <p>We defined the inner product on $\mathbb{C}^n$ as $\langle z,w\rangle=\bar z^Tw$ and derived $\langle cz,w\rangle=\bar c\langle z,w\rangle$. But one could also define</p>
+            $$(*)\quad \langle z,w\rangle = z^T\bar w,$$
+            <p>which is more commonly used because $\langle cz,w\rangle=c\langle z,w\rangle$. Using the (*) definition, illustrate the following with $c=1-2i$, $z=(1+3i,\,2-4i)$, $w=(4i,\,5-i)$.</p>
+            <ol type="a">
+              <li>$\langle z,w\rangle=\overline{\langle w,z\rangle}$</li>
+              <li>$\langle cz,w\rangle=c\langle z,w\rangle$</li>
+            </ol>
+          </div>
+          <div class="toggle-row">
+            <details class="hint-detail">
+              <summary>💡 힌트 보기</summary>
+              <div class="toggle-body"><p>정의 (*)에서는 켤레가 <strong>두 번째</strong> 인자에 붙는다: $\langle z,w\rangle=z_1\overline{w_1}+z_2\overline{w_2}$. 두 값을 각각 직접 계산해서 비교하면 된다.</p></div>
+            </details>
+            <details class="sol-detail">
+              <summary>✅ 완전한 해설 보기</summary>
+              <div class="toggle-body">
+                <p><strong>(a)</strong> $\bar w=(-4i,\,5+i)$이므로</p>
+                <p class="sol-step">$\langle z,w\rangle=(1+3i)(-4i)+(2-4i)(5+i)=(12-4i)+(14-18i)=26-22i$</p>
+                <p>반대로 $\bar z=(1-3i,\,2+4i)$이므로</p>
+                <p class="sol-step">$\langle w,z\rangle=(4i)(1-3i)+(5-i)(2+4i)=(12+4i)+(14+18i)=26+22i$</p>
+                <p>따라서 $\overline{\langle w,z\rangle}=\overline{26+22i}=26-22i=\langle z,w\rangle$ ✓</p>
+                <p><strong>(b)</strong> 먼저 $cz$를 계산한다:</p>
+                <p class="sol-step">$(1-2i)(1+3i)=1+3i-2i-6i^2=7+i$, &nbsp; $(1-2i)(2-4i)=2-4i-4i+8i^2=-6-8i$</p>
+                <p class="sol-step">$cz=(7+i,\,-6-8i)$</p>
+                <p class="sol-step">$\langle cz,w\rangle=(7+i)(-4i)+(-6-8i)(5+i)=(4-28i)+(-22-46i)=-18-74i$</p>
+                <p>한편 $c\langle z,w\rangle=(1-2i)(26-22i)=26-22i-52i+44i^2=-18-74i$ ✓ 두 값이 일치한다.</p>
+                <p style="color:#555;">👉 <strong>왜 이걸 확인하는가:</strong> 두 정의는 켤레를 어느 쪽 인자에 붙이느냐만 다른데, 그 결과 스칼라가 <strong>첫 번째</strong> 인자에서 빠져나올 때 켤레가 붙느냐($\bar c$) 안 붙느냐($c$)가 달라진다. 교재·논문마다 관례가 다르므로, 복소 내적을 쓸 때는 어느 정의를 따르는지 먼저 확인해야 한다. (본 노트 Class 19 본문은 $z\cdot w=z^T\bar w$ 형태, 즉 (*)와 같은 관례를 쓴다.)</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="practice-section">
+        <div class="practice-label">📝 Practice Problems #25 · Complex Schur (영어 원문)</div>
+
+        <div class="practice-item">
+          <div class="q-num">Problem 1</div>
+          <div class="q-body"><p>True or False. Justify: There is a Hermitian matrix whose diagonal entries are not all real.</p></div>
+          <div class="toggle-row">
+            <details class="hint-detail">
+              <summary>💡 힌트 보기</summary>
+              <div class="toggle-body"><p>$A=A^H$라는 조건을 $(i,i)$ 성분에 대해 그대로 써 보라.</p></div>
+            </details>
+            <details class="sol-detail">
+              <summary>✅ 완전한 해설 보기 (원문 Answer 포함)</summary>
+              <div class="toggle-body">
+                <p><strong>False.</strong> $A$가 에르미트이면 $A=A^H=\bar A^T$이므로, 성분별로 $a_{ij}=\overline{a_{ji}}$이다. 여기서 $i=j$로 두면</p>
+                $$a_{ii}=\overline{a_{ii}}$$
+                <p>복소수가 자기 켤레와 같을 필요충분조건은 허수부가 $0$인 것, 즉 <strong>실수</strong>인 것이다. 따라서 에르미트 행렬의 대각원소는 <strong>항상 모두 실수</strong>이며, 반례는 존재하지 않는다.</p>
+                <p style="color:#888;font-style:italic;margin-top:10px;">원문(Answer): "F. Why?"</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="practice-item">
+          <div class="q-num">Problem 2</div>
+          <div class="q-body"><p>Is the following matrix unitarily diagonalizable with a <em>real</em> diagonal matrix $D$? If so, find $U$ and $D$ so that $A=UDU^H$. If not, state why.</p>
+          $$A=\begin{bmatrix}1&i\\-i&1\end{bmatrix}$$
+          </div>
+          <div class="toggle-row">
+            <details class="hint-detail">
+              <summary>💡 힌트 보기</summary>
+              <div class="toggle-body"><p>$A$가 에르미트인지 먼저 확인하라 — 맞다면 Class 19의 스펙트럼 정리가 곧바로 "가능하다"고 보장해 준다. 고유벡터는 반드시 <strong>정규화</strong>해야 $U$가 유니터리가 된다.</p></div>
+            </details>
+            <details class="sol-detail">
+              <summary>✅ 완전한 해설 보기 (원문 Answer 포함)</summary>
+              <div class="toggle-body">
+                <p><strong>1단계 — 에르미트 확인:</strong> $\bar A=\begin{bmatrix}1&-i\\i&1\end{bmatrix}$, $\bar A^T=\begin{bmatrix}1&i\\-i&1\end{bmatrix}=A$ ✓. 에르미트이므로 Class 19의 스펙트럼 정리에 의해 <strong>유니터리 대각화가 가능하고 $D$는 실대각행렬</strong>이다.</p>
+                <p><strong>2단계 — 고유값:</strong> $\det(A-\lambda I)=(1-\lambda)^2-(i)(-i)=(1-\lambda)^2-1=0$</p>
+                <p>$(1-\lambda)^2=1 \Rightarrow 1-\lambda=\pm1 \Rightarrow \lambda=0,\,2$ (예상대로 모두 실수).</p>
+                <p><strong>3단계 — 고유벡터:</strong></p>
+                <p class="sol-step">$\lambda=0$: $x_1+ix_2=0 \Rightarrow x_1=-ix_2$. $x_2=1$로 두면 $(-i,1)$.</p>
+                <p class="sol-step">$\lambda=2$: $-x_1+ix_2=0 \Rightarrow x_1=ix_2$. $x_2=1$로 두면 $(i,1)$.</p>
+                <p><strong>4단계 — 정규화 및 직교성 확인:</strong> $\|(-i,1)\|=\sqrt{|-i|^2+|1|^2}=\sqrt2$ (두 벡터 모두 동일). 복소 내적으로 직교성 확인:</p>
+                $$(-i,1)\cdot(i,1)=(-i)\overline{(i)}+1\cdot\bar1=(-i)(-i)+1=i^2+1=0 \ ✓$$
+                $$U=\frac{1}{\sqrt2}\begin{bmatrix}-i&i\\1&1\end{bmatrix},\qquad D=\begin{bmatrix}0&0\\0&2\end{bmatrix}$$
+                <p><em>검산:</em> $U^H=\frac{1}{\sqrt2}\begin{bmatrix}i&1\\-i&1\end{bmatrix}$이고</p>
+                $$UDU^H=\frac12\begin{bmatrix}0&2i\\0&2\end{bmatrix}\begin{bmatrix}i&1\\-i&1\end{bmatrix}=\frac12\begin{bmatrix}2&2i\\-2i&2\end{bmatrix}=\begin{bmatrix}1&i\\-i&1\end{bmatrix}=A \ ✓$$
+                <p style="color:#888;font-style:italic;margin-top:10px;">원문(Answer): "Is $A$ Hermitian? You will get eigenvalues $0$ and $2$, and eigenvectors $(-i,1)$ and $(i,1)$. Don't forget to normalize!"</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="practice-section">
+        <div class="practice-label">📝 Practice Problems #26 · Hermitian (영어 원문)</div>
+
+        <div class="practice-item">
+          <div class="q-num">Problem 1</div>
+          <div class="q-body"><p>Prove that a Hermitian matrix has only real eigenvalues.</p></div>
+          <div class="toggle-row">
+            <details class="hint-detail">
+              <summary>💡 힌트 보기</summary>
+              <div class="toggle-body"><p>$Ax=\lambda x$에서 $\langle x,Ax\rangle$와 $\langle Ax,x\rangle$를 각각 계산해 보라. $A$가 에르미트이면 두 값이 같아야 하는데, 한쪽에서는 $\lambda$가, 다른 쪽에서는 $\bar\lambda$가 튀어나온다.</p></div>
+            </details>
+            <details class="sol-detail">
+              <summary>✅ 완전한 해설 보기 (원문 Answer 포함)</summary>
+              <div class="toggle-body">
+                <p>$A$를 에르미트 행렬, $\lambda$를 그 고유값, $x\ne0$을 대응하는 고유벡터라 하자 ($Ax=\lambda x$). 내적을 $\langle z,w\rangle=\bar z^Tw$로 쓴다 (이때 $\langle x,x\rangle=\|x\|^2>0$).</p>
+                <p><strong>한쪽 계산:</strong></p>
+                $$\langle x,Ax\rangle=\bar x^T(Ax)=\bar x^T(\lambda x)=\lambda\,\bar x^Tx=\lambda\|x\|^2$$
+                <p><strong>다른 쪽 계산:</strong> $A^H=A$임을 이용하면</p>
+                $$\langle Ax,x\rangle=\overline{(Ax)}^Tx=\bar x^T\bar A^Tx=\bar x^TA^Hx=\bar x^TAx=\langle x,Ax\rangle=\lambda\|x\|^2$$
+                <p>그런데 $\langle Ax,x\rangle$를 $Ax=\lambda x$로 직접 전개하면</p>
+                $$\langle Ax,x\rangle=\overline{(\lambda x)}^Tx=\bar\lambda\,\bar x^Tx=\bar\lambda\|x\|^2$$
+                <p><strong>결론:</strong> 두 결과를 등치하면 $\lambda\|x\|^2=\bar\lambda\|x\|^2$. $x\ne0$이므로 $\|x\|^2\ne0$이고, 양변을 나누면 $\lambda=\bar\lambda$. 즉 <strong>$\lambda$는 실수</strong>이다. $\blacksquare$</p>
+                <p style="color:#555;">👉 이 증명은 Class 18의 "실대칭행렬의 고유값은 실수"를 복소수로 옮긴 것이다 — 전치 $(\cdot)^T$를 켤레전치 $(\cdot)^H$로 바꾸기만 하면 논리가 그대로 작동한다.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="practice-item">
+          <div class="q-num">Problem 2</div>
+          <div class="q-body"><p>Prove that if a complex $n\times n$ matrix $A$ is unitarily diagonalizable with a real diagonal matrix $D$, then $A$ must be Hermitian.</p></div>
+          <div class="toggle-row">
+            <details class="hint-detail">
+              <summary>💡 힌트 보기</summary>
+              <div class="toggle-body"><p>$A=UDU^H$의 양변에 켤레전치를 취하고 $(XYZ)^H=Z^HY^HX^H$를 쓰라. $D$가 실대각행렬이면 $D^H$는 무엇인가?</p></div>
+            </details>
+            <details class="sol-detail">
+              <summary>✅ 완전한 해설 보기 (원문 Answer 포함)</summary>
+              <div class="toggle-body">
+                <p>가정: 어떤 유니터리 $U$와 <strong>실</strong>대각행렬 $D$에 대해 $A=UDU^H$.</p>
+                <p>양변에 켤레전치를 취한다. 곱의 켤레전치 규칙 $(XYZ)^H=Z^HY^HX^H$와 $(U^H)^H=U$를 쓰면</p>
+                $$A^H=(UDU^H)^H=(U^H)^HD^HU^H=UD^HU^H$$
+                <p>여기서 $D$는 <strong>실수</strong> 대각행렬이므로 $\bar D=D$이고 대각행렬이라 $D^T=D$, 따라서</p>
+                $$D^H=\bar D^T=D$$
+                <p>이를 대입하면</p>
+                $$A^H=UDU^H=A$$
+                <p>즉 $A$는 에르미트 행렬이다. $\blacksquare$</p>
+                <p style="color:#555;">👉 Class 19의 스펙트럼 정리("에르미트 $\Rightarrow$ 실대각행렬로 유니터리 대각화 가능")의 <strong>역</strong>에 해당한다. 두 문제를 합치면 "유니터리 대각화 가능 + $D$ 실수 $\iff$ 에르미트"라는 완전한 동치가 된다.</p>
+                <p style="color:#888;font-style:italic;margin-top:10px;">원문(Answer): "easy."</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+      </div>
+
       <div class="note-block">
         <div class="label">출처</div>
         <p>📄 <code>Class#19_complex_schur_handout.pdf</code> — pp. 1–4 전체</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ────────── CLASS 20 ────────── -->
+  <div class="section" id="c20">
+    <div class="section-header">
+      <span class="class-num">Class 20</span>
+      이차형식 (Quadratic Forms)
+    </div>
+    <div class="section-body">
+
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 18에서 "실대칭행렬은 직교 대각화할 수 있다"($A=PDP^T$)는 강력한 정리를 얻었다. 그런데 그래서 <strong>무엇을 할 수 있는가?</strong> 이 단원이 그 첫 번째 답이다.</p>
+        <p>$5x_1^2-4x_1x_2+5x_2^2=48$ 같은 식을 생각해 보자. 이것은 타원이지만, $x_1x_2$라는 <strong>교차항</strong> 때문에 축이 좌표축에 대해 비스듬히 기울어져 있어 중심·장축·단축을 한눈에 읽을 수 없다. 교차항만 없앨 수 있다면 $3y_1^2+7y_2^2=48$처럼 즉시 해석 가능한 형태가 된다.</p>
+        <p>열쇠는 이것이다 — 이런 2차식은 모두 $x^TAx$ ($A$는 <strong>대칭</strong>행렬)로 쓸 수 있고, <strong>교차항은 정확히 $A$의 비대각 성분에서 나온다</strong>. 그런데 Class 18에 의해 대칭행렬은 직교행렬로 대각화되므로, $x=Py$로 좌표를 갈아끼우면 $A$가 대각행렬 $D$로 바뀌어 교차항이 <strong>전부 사라진다</strong>. 기하적으로는 "좌표축을 회전시켜 타원을 똑바로 세우는" 것이다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 이차형식과 그 대칭행렬, 변수변환 $x=Py$, 주축정리, 그리고 이차형식의 부호 분류(양정부호·음정부호·부정부호)를 고유값만으로 판정하는 방법.</p>
+      </div>
+
+      <h3>1. 이차형식의 정의</h3>
+      <div class="def-block">
+        <div class="label">정의 (Quadratic Form)</div>
+        <p>$\mathbb{R}^n$ 위의 <strong>이차형식</strong>이란, 각 $x\in\mathbb{R}^n$에서의 값이</p>
+        $$Q(x)=x^TAx$$
+        <p>로 계산되는 함수 $Q$를 말한다. 여기서 $A$는 $n\times n$ <strong>대칭(symmetric)</strong>행렬이며, 이 $A$를 <strong>이차형식의 행렬(the matrix of the quadratic form)</strong>이라 한다.</p>
+        <p style="color:#555;">👉 왜 하필 대칭행렬인가? 같은 $Q$를 주는 행렬은 여러 개지만(예: $x_1x_2$ 항의 계수를 $(1,2)$와 $(2,1)$ 성분에 어떻게 나눠 담든 $Q$는 같다), 그중 <strong>대칭</strong>인 것은 유일하다. 게다가 대칭으로 잡아야 Class 18의 직교 대각화를 쓸 수 있다.</p>
+      </div>
+
+      <h3>2. 예제 — 행렬에서 이차형식 계산하기</h3>
+      <div class="example-block">
+        <div class="label">예제 1 — $x=\begin{bmatrix}x_1\\x_2\end{bmatrix}$에 대해 $x^TAx$ 계산</div>
+        <p><strong>(a)</strong> $A=\begin{bmatrix}4&0\\0&3\end{bmatrix}$:</p>
+        $$x^TAx=\begin{bmatrix}x_1&x_2\end{bmatrix}\begin{bmatrix}4x_1\\3x_2\end{bmatrix}=4x_1^2+3x_2^2$$
+        <p><strong>(b)</strong> $A=\begin{bmatrix}3&-2\\-2&7\end{bmatrix}$:</p>
+        $$x^TAx=\begin{bmatrix}x_1&x_2\end{bmatrix}\begin{bmatrix}3x_1-2x_2\\-2x_1+7x_2\end{bmatrix}=3x_1^2-2x_1x_2-2x_2x_1+7x_2^2=3x_1^2-4x_1x_2+7x_2^2$$
+        <p><strong>관찰:</strong> <strong>대각행렬</strong>인 (a)에는 <strong>교차항(cross-product term)</strong>이 없고, 비대각 성분이 있는 (b)에서는 교차항 $-4x_1x_2$가 생긴다. 비대각 성분 $a_{12}=a_{21}=-2$가 두 번 더해져 계수 $-4$를 만든 것이다.</p>
+      </div>
+
+      <h3>3. 예제 — 이차형식에서 행렬 찾기 (역방향)</h3>
+      <div class="example-block">
+        <div class="label">예제 2 — $Q(x)=5x_1^2+3x_2^2+2x_3^2-x_1x_2+8x_2x_3$를 $x^TAx$로 쓰기</div>
+        <p>규칙은 위 관찰을 거꾸로 적용하면 된다:</p>
+        <p class="sol-step">$x_i^2$의 계수는 $A$의 <strong>대각성분</strong> $a_{ii}$에 그대로 넣는다 → $a_{11}=5,\ a_{22}=3,\ a_{33}=2$</p>
+        <p class="sol-step">$x_ix_j$ ($i\ne j$)의 계수는 <strong>절반씩 나누어</strong> $(i,j)$와 $(j,i)$ 성분에 넣는다 → $x_1x_2$의 계수 $-1$은 $a_{12}=a_{21}=-\tfrac12$, &nbsp;$x_2x_3$의 계수 $8$은 $a_{23}=a_{32}=4$</p>
+        <p class="sol-step">나타나지 않는 항($x_1x_3$)의 계수는 $0$ → $a_{13}=a_{31}=0$</p>
+        $$A=\begin{bmatrix}5&-\tfrac12&0\\[2pt]-\tfrac12&3&4\\[2pt]0&4&2\end{bmatrix}$$
+        <p><em>검산:</em> $x^TAx=5x_1^2+3x_2^2+2x_3^2+2\left(-\tfrac12\right)x_1x_2+2(4)x_2x_3=5x_1^2+3x_2^2+2x_3^2-x_1x_2+8x_2x_3$ ✓</p>
+      </div>
+
+      <h3>4. 변수변환과 주축정리</h3>
+      <div class="def-block">
+        <div class="label">정의 — 이차형식에서의 변수변환 (Change of Variable)</div>
+        <p>$x\in\mathbb{R}^n$에 대한 <strong>변수변환</strong>이란 다음 꼴의 식이다:</p>
+        $$x=Py \qquad\text{또는 동치로}\qquad y=P^{-1}x$$
+        <p>여기서 $P$는 <strong>가역</strong>행렬이고 $y$는 $\mathbb{R}^n$의 새 변수벡터다. 이를 $x^TAx$에 대입하면</p>
+        $$x^TAx=(Py)^TA(Py)=y^TP^TAPy=y^T(P^TAP)y$$
+        <p>따라서 <strong>새 좌표 $y$에서 이차형식의 행렬은 $P^TAP$</strong>가 된다.</p>
+        <p>만약 $P$를 $A$를 직교 대각화하는 <strong>직교</strong>행렬로 택하면 $P^TAP=D$ (대각행렬)이므로, 이차형식은 $y^TDy$ — 즉 <strong>교차항이 전혀 없는</strong> 형태가 된다.</p>
+      </div>
+      <div class="thm-block">
+        <div class="label">주축정리 (The Principal Axes Theorem)</div>
+        <p>$A$를 $n\times n$ <strong>대칭</strong>행렬이라 하자. 그러면 이차형식 $x^TAx$를 <strong>교차항이 없는</strong> 이차형식 $y^TDy$로 바꾸는 <strong>직교</strong> 변수변환 $x=Py$가 존재한다.</p>
+        <p>이때 $P$의 열(즉 $A$의 정규직교 고유벡터들)을 이차형식 $x^TAx$의 <strong>주축(principal axes)</strong>이라 한다.</p>
+        <p><em>증명:</em> Class 18의 스펙트럼 정리가 그대로 증명이다 — 대칭행렬 $A$에 대해 $P^TAP=D$인 직교행렬 $P$와 대각행렬 $D$가 존재하고, 위 계산에 의해 $x^TAx=y^TDy=\lambda_1y_1^2+\cdots+\lambda_ny_n^2$. $\square$</p>
+        <p style="color:#555;">👉 "주축"이라는 이름은 기하에서 왔다 — 타원·쌍곡선의 대칭축이 바로 이 고유벡터 방향이기 때문이다(아래 예제 4).</p>
+      </div>
+
+      <h3>5. 예제 — 교차항 제거하기</h3>
+      <div class="example-block">
+        <div class="label">예제 3 — $Q(x)=x_1^2-8x_1x_2-5x_2^2$의 교차항 없애고 $Q(2,-2)$ 계산</div>
+        <p><strong>1단계 — 대칭행렬:</strong> $x_1x_2$의 계수 $-8$을 반씩 나누면</p>
+        $$A=\begin{bmatrix}1&-4\\-4&-5\end{bmatrix}$$
+        <p><strong>2단계 — 고유값:</strong> $\det(A-\lambda I)=(1-\lambda)(-5-\lambda)-16=\lambda^2+4\lambda-21=(\lambda-3)(\lambda+7)=0$ &nbsp;$\Rightarrow$&nbsp; $\lambda=3,\,-7$.</p>
+        <p><strong>3단계 — 정규직교 고유벡터:</strong></p>
+        <p class="sol-step">$\lambda=3$: $(A-3I)x=0 \Rightarrow -2x_1-4x_2=0 \Rightarrow x_1=-2x_2$. 고유벡터 $(-2,1)$, 정규화 $\tfrac{1}{\sqrt5}(-2,1)$.</p>
+        <p class="sol-step">$\lambda=-7$: $(A+7I)x=0 \Rightarrow 8x_1-4x_2=0 \Rightarrow x_2=2x_1$. 고유벡터 $(1,2)$, 정규화 $\tfrac{1}{\sqrt5}(1,2)$.</p>
+        <p>(실대칭행렬이므로 두 고유벡터가 자동으로 직교함을 확인할 수 있다: $(-2)(1)+(1)(2)=0$ ✓)</p>
+        $$P=\frac{1}{\sqrt5}\begin{bmatrix}-2&1\\1&2\end{bmatrix},\qquad D=\begin{bmatrix}3&0\\0&-7\end{bmatrix}$$
+        <p><strong>4단계 — 새 이차형식:</strong> $x=Py$로 두면</p>
+        $$Q=y^TDy=3y_1^2-7y_2^2 \quad\text{(교차항 없음)}$$
+        <p><strong>5단계 — $Q(2,-2)$ 계산:</strong> $y=P^{-1}x=P^Tx$ (직교행렬이므로):</p>
+        $$y=\frac{1}{\sqrt5}\begin{bmatrix}-2&1\\1&2\end{bmatrix}\begin{bmatrix}2\\-2\end{bmatrix}=\frac{1}{\sqrt5}\begin{bmatrix}-6\\-2\end{bmatrix}$$
+        $$Q=3\cdot\frac{36}{5}-7\cdot\frac{4}{5}=\frac{108-28}{5}=\frac{80}{5}=16$$
+        <p><em>검산(원래 식에 직접 대입):</em> $Q(2,-2)=4-8(2)(-2)-5(4)=4+32-20=16$ ✓</p>
+      </div>
+
+      <h3>6. 예제 — 기하적 관점: 회전된 타원</h3>
+      <div class="example-block">
+        <div class="label">예제 4 — 타원 $5x_1^2-4x_1x_2+5x_2^2=48$의 교차항 제거</div>
+        <p><strong>대칭행렬:</strong> $A=\begin{bmatrix}5&-2\\-2&5\end{bmatrix}$</p>
+        <p><strong>고유값:</strong> $(5-\lambda)^2-4=0 \Rightarrow 5-\lambda=\pm2 \Rightarrow \lambda=3,\,7$</p>
+        <p class="sol-step">$\lambda=3$: $2x_1-2x_2=0 \Rightarrow x_1=x_2$. 정규화 고유벡터 $\tfrac{1}{\sqrt2}(1,1)$.</p>
+        <p class="sol-step">$\lambda=7$: $-2x_1-2x_2=0 \Rightarrow x_1=-x_2$. 정규화 고유벡터 $\tfrac{1}{\sqrt2}(1,-1)$.</p>
+        $$P=\frac{1}{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad x=Py \ \Rightarrow\ 3y_1^2+7y_2^2=48$$
+        <p>표준형으로 정리하면</p>
+        $$\frac{y_1^2}{16}+\frac{y_2^2}{48/7}=1$$
+        <p>즉 $y_1$축 방향 반지름 $4$, $y_2$축 방향 반지름 $\sqrt{48/7}\approx2.62$인 <strong>표준 위치의 타원</strong>이다.</p>
+        <p style="color:#555;">👉 기하적 해석: 원래 타원은 축이 $(1,1)$과 $(1,-1)$ 방향(즉 $45°$ 기울어진 방향)에 놓여 있었다. $P$는 바로 이 <strong>$45°$ 회전</strong>을 나타내는 직교행렬이고, 좌표계를 그만큼 돌려 보면 타원이 똑바로 선다. 고유값이 작을수록($\lambda=3$) 그 축 방향 반지름이 크다 — $\lambda y^2=$ 상수이므로 반지름은 $\sqrt{48/\lambda}$.</p>
+      </div>
+
+      <h3>7. 이차형식의 분류</h3>
+      <div class="def-block">
+        <div class="label">정의 — 이차형식의 분류 (Classifying Quadratic Forms)</div>
+        <p>이차형식 $Q$는 다음과 같이 분류한다 (모든 $x\ne0$에 대해):</p>
+        <p class="sol-step">(a) <strong>양정부호(positive definite)</strong>: 모든 $x\ne0$에 대해 $Q(x)>0$</p>
+        <p class="sol-step">(b) <strong>음정부호(negative definite)</strong>: 모든 $x\ne0$에 대해 $Q(x)<0$</p>
+        <p class="sol-step">(c) <strong>부정부호(indefinite)</strong>: $Q(x)$가 양수인 $x$도, 음수인 $x$도 존재</p>
+        <p class="sol-step">(d) <strong>양반정부호(positive semidefinite)</strong>: 모든 $x$에 대해 $Q(x)\ge0$</p>
+        <p class="sol-step">(e) <strong>음반정부호(negative semidefinite)</strong>: 모든 $x$에 대해 $Q(x)\le0$</p>
+      </div>
+      <div class="thm-block">
+        <div class="label">정리 — 고유값에 의한 판정</div>
+        <p>$A$가 $n\times n$ 대칭행렬일 때, 이차형식 $x^TAx$는</p>
+        <p class="sol-step">(a) <strong>양정부호</strong> $\iff$ $A$의 고유값이 <strong>모두 양수</strong></p>
+        <p class="sol-step">(b) <strong>음정부호</strong> $\iff$ $A$의 고유값이 <strong>모두 음수</strong></p>
+        <p class="sol-step">(c) <strong>부정부호</strong> $\iff$ $A$가 <strong>양수 고유값과 음수 고유값을 모두</strong> 가짐</p>
+        <p><em>증명:</em> 주축정리에 의해 $Q=\lambda_1y_1^2+\cdots+\lambda_ny_n^2$이고, $x=Py$는 가역변환이므로 $x\ne0 \iff y\ne0$. 모든 $\lambda_i>0$이면 $y\ne0$일 때 적어도 한 항이 양수이므로 $Q>0$. 반대로 어떤 $\lambda_k\le0$이면 $y=e_k$(즉 $x=P$의 $k$열)에서 $Q=\lambda_k\le0$이 되어 양정부호가 아니다. 나머지도 같은 논법. $\square$</p>
+        <p style="color:#555;">👉 (d),(e)의 경우도 같은 논리로 "모든 고유값 $\ge0$", "모든 고유값 $\le0$"에 대응한다.</p>
+      </div>
+
+      <h3>8. 예제 — 양정부호 판정</h3>
+      <div class="example-block">
+        <div class="label">예제 5 — $Q(x)=3x_1^2+2x_2^2+x_3^2+4x_1x_2+4x_2x_3$는 양정부호인가?</div>
+        <p><strong>대칭행렬:</strong> 교차항 계수를 반씩 나누면 ($x_1x_3$ 항은 없으므로 $a_{13}=0$)</p>
+        $$A=\begin{bmatrix}3&2&0\\2&2&2\\0&2&1\end{bmatrix}$$
+        <p><strong>빠른 판정법:</strong> 양정부호이려면 모든 고유값이 양수여야 하고, 그러면 $\det A=\lambda_1\lambda_2\lambda_3>0$이어야 한다. 그런데</p>
+        $$\det A=3(2\cdot1-2\cdot2)-2(2\cdot1-2\cdot0)+0=3(-2)-2(2)=-10<0$$
+        <p>따라서 음수 고유값이 (홀수 개) 존재하므로 <strong>양정부호가 아니다</strong>.</p>
+        <p><strong>확인 — 고유값 직접 계산:</strong> 특성방정식은 $\lambda^3-6\lambda^2+3\lambda+10=0$이고, $\lambda=-1$이 근이므로</p>
+        $$\lambda^3-6\lambda^2+3\lambda+10=(\lambda+1)(\lambda^2-7\lambda+10)=(\lambda+1)(\lambda-2)(\lambda-5)$$
+        <p>고유값은 $-1,\,2,\,5$ — 양수와 음수가 섞여 있으므로 $Q$는 <strong>부정부호(indefinite)</strong>이다.</p>
+        <p><em>반례로도 확인:</em> $Q(1,-1,1)=3+2+1+4(1)(-1)+4(-1)(1)=6-8=-2<0$ 이고 $Q(1,0,0)=3>0$ — 실제로 양·음 값을 모두 가진다 ✓</p>
+      </div>
+
+      <div class="note-block">
+        <div class="label">출처</div>
+        <p>📄 <code>Class#20_quadratic_forms_handout.pdf</code> — pp. 1–3 전체</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ────────── CLASS 21 ────────── -->
+  <div class="section" id="c21">
+    <div class="section-header">
+      <span class="class-num">Class 21</span>
+      특이값 분해 (Singular Value Decomposition)
+    </div>
+    <div class="section-body">
+
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>지금까지 배운 "분해"에는 공통된 제약이 하나 있었다 — <strong>모두 정사각행렬 전용</strong>이다. 대각화 $A=PDP^{-1}$(Class 3), 직교 대각화 $A=PDP^T$(Class 18), 슈어 삼각화(Class 17·19) 모두 그렇다. 애초에 정사각이 아니면 고유값·고유벡터라는 개념 자체가 정의되지 않는다($Ax=\lambda x$에서 좌변과 우변의 크기가 다르다).</p>
+        <p>그런데 현실의 데이터는 대부분 정사각이 아니다 — 사용자 $\times$ 영화 평점, 문서 $\times$ 단어 빈도, 측정 횟수 $\times$ 변수 개수 모두 $m\times n$이다. 비정사각 행렬에는 Class 14의 QR 분해가 있었지만 그것도 <strong>열이 선형독립일 때</strong>만 가능했다.</p>
+        <p>돌파구는 뜻밖에 단순하다. <strong>$A$가 정사각이 아니어도 $A^TA$는 항상 $n\times n$ 정사각이고, 게다가 대칭이다.</strong> 그러면 Class 18의 직교 대각화를 $A^TA$에 적용할 수 있다! $A^TA$의 고유값의 <strong>제곱근</strong>을 "특이값"이라 부르면, <strong>모든</strong> 실행렬에 대해 $A=U\Sigma V^T$라는 분해가 — 정사각이든 아니든, 랭크가 모자라든 아니든 — 조건 없이 성립한다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> $A^TA$의 성질(대칭·양반정부호), 특이값의 정의, "$Av^{(i)}$들이 서로 직교하고 그 길이가 $\sigma_i$"라는 핵심 보조정리, 랭크와 특이값의 관계, SVD 정리의 구성 과정, 그리고 $U,V$의 열이 각각 무엇인지.</p>
+      </div>
+
+      <h3>1. 동기 — 정사각이 아닌 행렬을 어떻게 다룰까</h3>
+      <div class="note-block">
+        <div class="label">지금까지의 선택지</div>
+        <p>실행렬 $A$가 정사각이 아닐 때:</p>
+        <p class="sol-step">$A$의 <strong>열이 선형독립</strong>이면 → <strong>QR 분해</strong> $A=QR$ (Class 14)</p>
+        <p class="sol-step">그렇지 않으면 → <strong>?</strong> ← 이 단원이 답하는 질문이며, 답은 <strong>SVD</strong>이다 (조건 없이 항상 가능).</p>
+      </div>
+
+      <h3>2. $A^TA$ — 나쁜 상황에서 좋은 것을 끌어내기</h3>
+      <div class="thm-block">
+        <div class="label">핵심 관찰</div>
+        <p>$A$가 $m\times n$ 실행렬이면, $A^TA$는 ($n\times m$ 곱하기 $m\times n$이므로) 항상 <strong>$n\times n$ 정사각</strong>이고, 더욱이</p>
+        $$(A^TA)^T=A^T(A^T)^T=A^TA$$
+        <p>이므로 <strong>대칭</strong>이다. 따라서 Class 18의 스펙트럼 정리를 쓸 수 있다 — 어떤 <strong>직교행렬 $V$</strong>와 <strong>대각행렬 $D$</strong>가 존재하여 $V^T(A^TA)V=D$, 즉 $A^TA=VDV^T$.</p>
+        <p>게다가 임의의 $x$에 대해</p>
+        $$x^T(A^TA)x=(Ax)^T(Ax)=\|Ax\|^2\ \ge 0$$
+        <p>이므로 $A^TA$는 <strong>양반정부호</strong>(Class 20)이고, 따라서 그 <strong>고유값은 모두 $\ge0$</strong>이다. 크기순으로 정렬하면</p>
+        $$\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n\ \ge\ 0$$
+        <p>또한 랭크에 대해 $\operatorname{rank}(A^TA)=\operatorname{rank}(A)=r$이 성립한다.</p>
+        <p style="color:#555;">👉 고유값이 모두 $\ge0$이라는 것이 결정적이다 — 그래야 다음 절에서 <strong>제곱근</strong>을 취할 수 있다.</p>
+      </div>
+
+      <h3>3. 특이값의 정의</h3>
+      <div class="def-block">
+        <div class="label">정의 (Singular Values)</div>
+        <p>$A$의 <strong>특이값(singular values)</strong>을</p>
+        $$\sigma_i=\sqrt{\lambda_i},\qquad i=1,\ldots,n$$
+        <p>로 정의한다. 여기서 $\lambda_i$는 <strong>$A^TA$</strong>의 고유값이며, 관례적으로 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_n\ge0$이 되도록 정렬한다.</p>
+        <p style="color:#555;">👉 $A$ 자신의 고유값이 아니라 <strong>$A^TA$의 고유값</strong>의 제곱근임에 주의하라. $A$는 정사각이 아닐 수 있으므로 $A$의 고유값은 아예 존재하지 않을 수 있다.</p>
+      </div>
+
+      <h3>4. 핵심 보조정리 — $Av^{(i)}$들의 기하</h3>
+      <div class="thm-block">
+        <div class="label">정리</div>
+        <p>실 $m\times n$ 행렬 $A$가 특이값 $\sigma_1,\ldots,\sigma_n$을 가질 때, $\mathbb{R}^n$의 <strong>정규직교</strong>기저 $v^{(1)},\ldots,v^{(n)}$ (바로 $A^TA$의 정규직교 고유벡터들)이 존재하여:</p>
+        <p class="sol-step">(a) 벡터 $Av^{(1)},\ldots,Av^{(n)}$은 서로 <strong>직교</strong>한다.</p>
+        <p class="sol-step">(b) $\|Av^{(i)}\|=\sigma_i$ &nbsp;($i=1,\ldots,n$).</p>
+        <p><em>증명 (a):</em> $i\ne j$일 때, $A^TAv^{(j)}=\lambda_jv^{(j)}$를 이용하면</p>
+        $$(Av^{(i)})\cdot(Av^{(j)})=(Av^{(i)})^T(Av^{(j)})=v^{(i)T}(A^TAv^{(j)})=\lambda_j\,v^{(i)T}v^{(j)}=\lambda_j\cdot 0=0$$
+        <p><em>증명 (b):</em> $i=j$인 같은 계산에서</p>
+        $$\|Av^{(i)}\|^2=v^{(i)T}(A^TAv^{(i)})=\lambda_i\,v^{(i)T}v^{(i)}=\lambda_i\cdot1=\lambda_i$$
+        <p>따라서 $\|Av^{(i)}\|=\sqrt{\lambda_i}=\sigma_i$. $\square$</p>
+        <p style="color:#555;">👉 이것이 SVD의 심장이다 — $A$가 아무리 찌그러진 변환이어도, <strong>적절한 정규직교기저를 골라 보내면 그 상(image)들도 서로 직교</strong>하며, 각각의 길이가 정확히 특이값이다. 기하적으로는 "단위구를 보내면 축이 $\sigma_i$인 타원체가 된다"는 뜻이다(Class 20의 주축 이야기와 같은 구조).</p>
+      </div>
+
+      <h3>5. 랭크와 특이값</h3>
+      <div class="thm-block">
+        <div class="label">보조정리 — 대칭행렬의 랭크와 0이 아닌 고유값의 개수</div>
+        <p>실대칭행렬 $M$의 랭크가 $r$이면, $M$은 <strong>정확히 $r$개</strong>의 $0$이 아닌 고유값을 갖는다(중복도 포함).</p>
+        <p><em>증명:</em> Class 18에 의해 $M=PDP^T$ ($P$ 직교, $D$ 대각). $P$는 가역이므로 행렬 곱이 랭크를 바꾸지 않아 $\operatorname{rank}(M)=\operatorname{rank}(D)$. 그런데 대각행렬의 랭크는 $0$이 아닌 대각성분(= 고유값)의 개수와 같다. $\square$</p>
+      </div>
+      <div class="note-block">
+        <div class="label">따라서 — 특이값의 구조</div>
+        <p>$\operatorname{rank}A=r$이라 하면 $r\le\min(m,n)$이고 $\operatorname{rank}(A^TA)=r$이므로, 위 보조정리에 의해 $A^TA$는 $0$이 아닌 고유값을 정확히 $r$개 갖는다. 정렬해 두었으므로</p>
+        $$\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_r>0,\qquad \sigma_{r+1}=\cdots=\sigma_n=0$$
+        <p>즉 <strong>$0$이 아닌 특이값의 개수가 곧 랭크</strong>이다.</p>
+      </div>
+
+      <h3>6. SVD의 구성</h3>
+      <div class="thm-block">
+        <div class="label">구성 과정</div>
+        <p><strong>(1) $u^{(i)}$ 만들기.</strong> 4절에 의해 $Av^{(1)},\ldots,Av^{(r)}$은 서로 직교하고 길이가 $\sigma_i>0$이므로, 이를 정규화한</p>
+        $$u^{(1)}=\frac{1}{\sigma_1}Av^{(1)},\quad\ldots,\quad u^{(r)}=\frac{1}{\sigma_r}Av^{(r)}$$
+        <p>은 $\mathbb{R}^m$의 <strong>정규직교집합</strong>을 이룬다. ($i>r$이면 $\|Av^{(i)}\|=\sigma_i=0$이므로 $Av^{(i)}=0$ — 더 만들 수 없다.)</p>
+        <p><strong>(2) 확장.</strong> 이 $r$개를 $\mathbb{R}^m$의 정규직교<strong>기저</strong> $\{u^{(1)},\ldots,u^{(m)}\}$으로 확장하고(그람-슈미트, Class 13), 열로 배열해 $U=[u^{(1)}\ \cdots\ u^{(m)}]$ ($m\times m$ 직교행렬)을 만든다. 마찬가지로 $V=[v^{(1)}\ \cdots\ v^{(n)}]$ ($n\times n$ 직교행렬).</p>
+        <p><strong>(3) 결합.</strong> $Av^{(i)}=\sigma_iu^{(i)}$ ($i\le r$), $Av^{(i)}=0$ ($i>r$)이므로 열별로 비교하면</p>
+        $$AV=U\Sigma,\qquad\text{즉}\qquad U^TAV=\Sigma$$
+        <p>양변 오른쪽에 $V^T$를 곱하면($V$가 직교이므로 $VV^T=I$) $A=U\Sigma V^T$를 얻는다.</p>
+      </div>
+      <div class="thm-block">
+        <div class="label">특이값 분해 정리 (SVD)</div>
+        <p>$A\in\mathbb{R}^{m\times n}$의 랭크가 $r$이라 하자. 그러면 다음을 만족하는 $m\times n$ 행렬 $\Sigma$, $m\times m$ <strong>직교</strong>행렬 $U$, $n\times n$ <strong>직교</strong>행렬 $V$가 존재한다:</p>
+        $$A=U\Sigma V^T,\qquad \Sigma=\begin{bmatrix}D&0\\0&0\end{bmatrix}$$
+        <p>여기서 $D$는 $A$의 <strong>양의</strong> 특이값 $\sigma_1\ge\cdots\ge\sigma_r>0$을 대각에 갖는 $r\times r$ 대각행렬이고, 나머지 블록은 모두 $0$이다 (크기를 $m\times n$에 맞추기 위한 $0$ 패딩).</p>
+      </div>
+
+      <div class="example-block">
+        <div class="label">예제 — $3\times2$ 행렬의 SVD 직접 구하기</div>
+        <p>$A=\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}$ (정사각이 아니고, 두 열이 같으므로 $\operatorname{rank}A=1$ — QR 분해를 쓸 수 없는 경우다).</p>
+        <p><strong>1단계 — $A^TA$와 그 고유값:</strong></p>
+        $$A^TA=\begin{bmatrix}1&1&1\\1&1&1\end{bmatrix}\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}=\begin{bmatrix}3&3\\3&3\end{bmatrix}$$
+        <p>$\det(A^TA-\lambda I)=(3-\lambda)^2-9=\lambda^2-6\lambda=\lambda(\lambda-6)$ &nbsp;$\Rightarrow$&nbsp; $\lambda_1=6,\ \lambda_2=0$.</p>
+        <p><strong>2단계 — 특이값:</strong> $\sigma_1=\sqrt6$, $\sigma_2=0$. ($0$이 아닌 특이값이 $1$개 = $\operatorname{rank}A$ ✓)</p>
+        <p><strong>3단계 — $V$ (= $A^TA$의 정규직교 고유벡터):</strong></p>
+        <p class="sol-step">$\lambda=6$: $(A^TA-6I)x=0 \Rightarrow -3x_1+3x_2=0 \Rightarrow x_1=x_2$. &nbsp;$v^{(1)}=\tfrac{1}{\sqrt2}(1,1)$</p>
+        <p class="sol-step">$\lambda=0$: $3x_1+3x_2=0 \Rightarrow x_1=-x_2$. &nbsp;$v^{(2)}=\tfrac{1}{\sqrt2}(1,-1)$</p>
+        <p><strong>4단계 — $u^{(1)}$:</strong></p>
+        $$u^{(1)}=\frac{1}{\sigma_1}Av^{(1)}=\frac{1}{\sqrt6}\cdot\frac{1}{\sqrt2}\begin{bmatrix}2\\2\\2\end{bmatrix}=\frac{2}{\sqrt{12}}\begin{bmatrix}1\\1\\1\end{bmatrix}=\frac{1}{\sqrt3}\begin{bmatrix}1\\1\\1\end{bmatrix}$$
+        <p><strong>5단계 — $\mathbb{R}^3$의 정규직교기저로 확장:</strong> $u^{(1)}$에 직교하는 두 벡터를 고르면 (예) $u^{(2)}=\tfrac{1}{\sqrt2}(1,-1,0)$, $u^{(3)}=\tfrac{1}{\sqrt6}(1,1,-2)$.</p>
+        $$U=\begin{bmatrix}1/\sqrt3&1/\sqrt2&1/\sqrt6\\1/\sqrt3&-1/\sqrt2&1/\sqrt6\\1/\sqrt3&0&-2/\sqrt6\end{bmatrix},\quad \Sigma=\begin{bmatrix}\sqrt6&0\\0&0\\0&0\end{bmatrix},\quad V=\frac{1}{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$$
+        <p><em>검산:</em> $U\Sigma=\begin{bmatrix}\sqrt6/\sqrt3&0\\\sqrt6/\sqrt3&0\\\sqrt6/\sqrt3&0\end{bmatrix}=\begin{bmatrix}\sqrt2&0\\\sqrt2&0\\\sqrt2&0\end{bmatrix}$ 이므로</p>
+        $$U\Sigma V^T=\frac{1}{\sqrt2}\begin{bmatrix}\sqrt2&0\\\sqrt2&0\\\sqrt2&0\end{bmatrix}\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}=A \ ✓$$
+        <p style="color:#555;">👉 $\Sigma$의 둘째 열이 통째로 $0$인 것이 랭크 부족($r=1<2$)을 그대로 보여준다. 대각화가 불가능한 행렬도, 정사각이 아닌 행렬도 SVD는 항상 존재한다.</p>
+      </div>
+
+      <h3>7. $U$와 $V$의 열은 무엇인가</h3>
+      <div class="thm-block">
+        <div class="label">정리 — 좌·우 특이벡터</div>
+        <p class="sol-step">(a) <strong>$V$의 열</strong>은 $A^TA$의 <strong>고유벡터</strong>이다 (구성에서 그렇게 잡았다). 이를 <strong>우특이벡터(right singular vectors)</strong>라 한다.</p>
+        <p class="sol-step">(b) <strong>$U$의 열</strong>은 $AA^T$의 <strong>고유벡터</strong>이다. 이를 <strong>좌특이벡터(left singular vectors)</strong>라 한다.</p>
+        <p class="sol-step">(c) $A^TA$와 $AA^T$는 <strong>같은 $0$이 아닌 고유값</strong>을 갖는다.</p>
+        <p><em>증명 (b):</em> $i\le r$에 대해 $u^{(i)}=\frac{1}{\sigma_i}Av^{(i)}$이므로</p>
+        $$AA^Tu^{(i)}=\frac{1}{\sigma_i}AA^TAv^{(i)}=\frac{1}{\sigma_i}A(\lambda_iv^{(i)})=\lambda_i\cdot\frac{1}{\sigma_i}Av^{(i)}=\lambda_iu^{(i)}$$
+        <p>즉 $u^{(i)}$는 $AA^T$의 고유값 $\lambda_i=\sigma_i^2$에 대응하는 고유벡터이다.</p>
+        <p><em>증명 (c):</em> 위 계산이 "$A^TA$의 $0$이 아닌 고유값 $\lambda_i$는 $AA^T$의 고유값이기도 하다"를 보여준다. $A$와 $A^T$의 역할을 바꾸면 반대 방향도 같은 방식으로 성립하므로, 두 행렬의 $0$이 아닌 고유값 집합은 일치한다. (크기가 달라 $0$ 고유값의 개수만 다를 뿐이다 — $A^TA$는 $n\times n$, $AA^T$는 $m\times m$.) $\square$</p>
+        <p style="color:#555;">👉 $A=U\Sigma V^T$를 보면 이 사실이 한눈에 들어온다: $A^TA=V\Sigma^T U^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$, &nbsp;$AA^T=U(\Sigma\Sigma^T)U^T$. 두 중간 대각행렬 $\Sigma^T\Sigma$와 $\Sigma\Sigma^T$는 $0$이 아닌 대각성분($\sigma_i^2$)이 동일하다.</p>
+      </div>
+
+      <div class="note-block">
+        <div class="label">출처</div>
+        <p>📄 <code>Class#21_SVD_handout.pdf</code> — pp. 1–3 전체</p>
       </div>
 
     </div>
