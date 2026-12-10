@@ -400,65 +400,42 @@
       list-style: none;
     }
   
-    /* ── Deep-dive explanation blocks ── */
-    .deepdive-block {
-      background: #f0f4ff;
-      border-left: 4px solid #3b5bdb;
+    /* ── 단원 도입부: 맥락과 핵심 ── */
+    .lead-block {
+      background: #f6f8fb;
+      border-left: 4px solid #90a4bd;
       border-radius: 6px;
       padding: 14px 16px;
-      margin: 14px 0;
+      margin: 0 0 20px 0;
     }
-    .deepdive-block .deepdive-label {
+    .lead-block .lead-label {
       font-size: 11px; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.8px;
-      color: #3b5bdb; margin: 0 0 10px 0;
+      color: #5c7a9e; margin: 0 0 8px 0;
     }
-    .deepdive-block .thm-block {
-      background: #e8edff; border-left: 3px solid #3b5bdb; margin: 10px 0;
-    }
-    .deepdive-block .def-block {
-      background: #eef3ff; border-left: 3px solid #4c6ef5; margin: 10px 0;
-    }
-    .deepdive-block .example-block {
-      background: #f3f0ff; border-left: 3px solid #7950f2; margin: 10px 0;
-    }
-    .deepdive-block .note-block {
-      background: #fff9e6; border-left: 3px solid #f59f00; margin: 10px 0;
-    }
+    .lead-block p { margin: 7px 0; font-size: 14px; line-height: 1.75; }
+    .lead-block strong { color: #2c5f8a; }
 
-    /* ── PDF page references ── */
-    .deepdive-block .pdf-ref {
+    /* ── PDF / 교재 출처 표기 ── */
+    .pdf-ref {
       background: #e9ecef; border-radius: 4px;
-      padding: 6px 10px; margin-top: 10px;
+      padding: 6px 10px; margin-top: 14px;
       font-size: 12px; color: #495057;
       border-left: 3px solid #adb5bd;
     }
-    .deepdive-block .pdf-ref code {
+    .pdf-ref code {
       background: #dee2e6; border-radius: 3px;
       padding: 1px 4px; font-size: 11px; color: #212529;
     }
-    .deepdive-block .pdf-ref-detail {
+    .pdf-ref-detail {
       color: #6c757d; font-size: 11px; display: block; margin-top: 2px;
     }
-
-    .deepdive-block .tb-ref {
+    .tb-ref {
       display: block; margin-top: 4px;
       font-size: 12px; color: #1d4e89;
     }
-    .deepdive-block .tb-ref-detail {
+    .tb-ref-detail {
       color: #3d6b99; font-size: 11px;
-    }
-
-    .deepdive-block .deepdive-intro {
-      margin: 4px 0 12px 0;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: #1a1a2e;
-      border-bottom: 1px dashed #c5cfe8;
-      padding-bottom: 10px;
-    }
-    .deepdive-block .deepdive-intro strong {
-      color: #3b5bdb;
     }
 </style>
 </head>
@@ -521,6 +498,13 @@
       증명 방법 (How to Prove a Statement)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>선형대수는 계산 과목처럼 보이지만, 교재의 거의 모든 성질이 <strong>"정리 + 증명"</strong> 형태로 제시되고 시험에서도 "Prove that…"이 그대로 출제된다. 계산은 답을 주지만 <em>왜 그 계산이 옳은지</em>는 말해 주지 않는다.</p>
+        <p>그래서 본격적인 내용에 들어가기 전에, 앞으로 반복해서 쓰게 될 논증 도구를 먼저 정비한다. 여기서 익히는 네 가지 기법은 이후 모든 단원에서 그대로 재사용된다 — 역행렬의 유일성(귀류법), $\det(AB)=\det A\det B$(직접 증명), IMT의 동치 조건 연쇄(대우) 등이 전부 이 도구들로 증명된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 직접 증명, 귀류법, 대우 증명, 수학적 귀납법.</p>
+      </div>
+
       <h3>1. 직접 증명(direct proof) (Direct Proof)</h3>
       <p>조건 $P$가 주어졌을 때 결론 $Q$가 성립함을 직접 보이는 방법이다.</p>
       <div class="def-block">
@@ -560,30 +544,8 @@
         <li><strong>Inductive step:</strong> $n=k$일 때 성립 → $n=k+1$일 때도 성립을 보임</li>
       </ul>
 
-      <div class="deepdive-block">
-        <p class="deepdive-label">📐 개념 심화 — 증명 기법 상세</p>
-        <p class="deepdive-intro"><strong>수학적 주장을 논리적으로 검증하는 네 가지 핵심 증명 기법을 다룬다.</strong> 직접 증명은 가정→결론을 순서대로 유도하고, 귀류법은 결론이 거짓이라 가정해 모순을 찾는다. 대우(contrapositive)는 $\neg Q \Rightarrow \neg P$로 우회하며, 수학적 귀납법은 '도미노 원리'로 무한히 많은 자연수 명제를 한 번에 증명한다.</p>
-        <div class="thm-block">
-          <div class="label">핵심 논리 구조</div>
-          <p>$P \Rightarrow Q$를 직접 증명할 수 없을 때 두 가지 우회 전략이 있다.</p>
-          <p><strong>대우(contrapositive):</strong> $P \Rightarrow Q \;\equiv\; \neg Q \Rightarrow \neg P$<br>
-          <strong>귀류(contradiction):</strong> $P \land \neg Q \Rightarrow \bot$를 유도</p>
-          <p>두 방법은 논리적으로 동치(equivalent)이지만, 어떤 가정을 다루기 더 편리한지에 따라 선택한다.</p>
-        </div>
-        <div class="example-block">
-          <div class="label">수학적 귀납법 — 상세 예시</div>
-          <p><em>주장:</em> 모든 양의 정수 $n$에 대해 $\displaystyle\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$</p>
-          <p><strong>Base case</strong> ($n=1$): 좌변 $= 1$, 우변 $= \frac{1 \cdot 2}{2} = 1$. ✓</p>
-          <p><strong>Inductive step:</strong> $n=m$일 때 성립 가정: $\sum_{k=1}^{m} k = \frac{m(m+1)}{2}$.<br>
-          $n=m+1$: $\sum_{k=1}^{m+1} k = \frac{m(m+1)}{2} + (m+1) = \frac{(m+1)(m+2)}{2}$. ✓ $\square$</p>
-        </div>
-        <div class="note-block">
-          <div class="label">선형대수에서의 적용</div>
-          <p>선형대수에서 증명 기법은 자주 쓰인다. 예: 역행렬 유일성은 <em>귀류법</em>으로, $\det(AB)=\det A \cdot \det B$는 <em>직접 증명</em>으로, 가역 행렬 동치 조건(IMT)은 <em>연쇄 동치</em>로 증명한다.</p>
-        </div>
-      
-        <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#0_Proofs_handout.pdf</code> — <strong>pp. 1–3 전체</strong><br><span class="pdf-ref-detail">p.1 직접 증명 · p.2 귀류법 &amp; 대우 · p.3 수학적 귀납법</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> 증명 기법은 별도 섹션 없음 — 수업 자료 참고</span></div>
-      </div>
+      <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#0_Proofs_handout.pdf</code> — <strong>pp. 1–3 전체</strong><br><span class="pdf-ref-detail">p.1 직접 증명 · p.2 귀류법 &amp; 대우 · p.3 수학적 귀납법</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> 증명 기법은 별도 섹션 없음 — 수업 자료 참고</span></div>
+
 
       <div class="practice-section">
         <div class="practice-label">📝 Practice #01 · Proofs</div>
@@ -663,6 +625,13 @@ ot; = &quot;P이면 반드시 Q이다&quot;야.</strong></p></article>
       Linear System (선형 시스템)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>선형대수의 출발점은 가장 익숙한 문제다 — <strong>연립일차방정식</strong>. 변수가 2~3개일 때는 소거법으로 풀 수 있지만, 변수가 수십·수백 개가 되면 "무엇을 어떤 순서로 소거할지"를 감으로 정할 수 없다. 기계가 그대로 따라 할 수 있는 절차가 필요하다.</p>
+        <p>돌파구는 두 가지 발상이다. ① 방정식에서 <strong>계수만 뽑아 행렬</strong>(첨가행렬)로 적으면 변수 이름을 매번 쓸 필요가 없다. ② 소거 과정을 <strong>행에 대한 세 가지 연산</strong>으로 번역하면, 이 연산들이 해집합을 바꾸지 않으므로 얼마든지 적용해도 안전하다. 이 둘을 합치는 순간 연립방정식 풀이가 기계적 절차가 된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 선형방정식·선형시스템의 정의와 동치, 첨가행렬, 세 가지 기본 행 연산(replacement·interchange·scaling), 행 동치(row equivalent).</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -794,6 +763,13 @@ x₁ column    → 행렬에서 x₁에 해당하는 열 전체</pre>
       Matrices
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 1에서 행 연산이 해집합을 보존한다는 것을 확인했다. 그렇다면 다음 질문은 자연스럽다 — <strong>"언제까지 행 연산을 계속해야 하는가?"</strong> 끝없이 바꿀 수는 없으니 멈출 목표 지점이 있어야 한다.</p>
+        <p>목표는 <strong>해를 눈으로 바로 읽을 수 있는 형태</strong>다. 계단 모양으로 정리된 사다리꼴(echelon form)에 이르면 해가 있는지 없는지가 보이고, 거기서 더 다듬은 기약 사다리꼴(RREF)에 이르면 해 자체가 보인다. 결정적으로 <strong>RREF는 유일</strong>하므로, 이 형태가 행렬의 "표준 신분증" 역할을 하게 된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 사다리꼴과 RREF의 정의·판별 기준, consistent/inconsistent, 해가 항상 $0$개·$1$개·무한개 중 하나라는 사실, RREF의 유일성.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -939,6 +915,13 @@ x₁ column    → 행렬에서 x₁에 해당하는 열 전체</pre>
       Row Reduction Algorithm
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 2에서 도달해야 할 목표 형태(RREF)를 정의했다. 이제 남은 것은 <strong>"어떻게 거기에 도달하는가"</strong> — 누구나, 어떤 행렬에서든 똑같이 따라 할 수 있는 절차다.</p>
+        <p>행 축소 알고리즘은 pivot(선행원소가 놓일 자리)을 왼쪽 위부터 차례로 확정해 나가는 방식이다. 이 과정이 끝나면 변수들이 pivot을 가진 <strong>기본변수</strong>와 그렇지 않은 <strong>자유변수</strong>로 자동 분류되고, 자유변수의 존재 여부가 곧 해의 개수를 결정한다 — 해를 다 구하지 않고도 구조를 알 수 있게 되는 것이다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 행 축소 알고리즘의 단계, pivot position과 pivot column, 기본변수·자유변수, $\mathbb{R}^n$ 벡터 연산의 대수적 성질, 그리고 $\mathbf{b}$가 주어진 벡터들의 Span에 속하는지 판별하는 계산.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -1137,6 +1120,13 @@ x₁ column    → 행렬에서 x₁에 해당하는 열 전체</pre>
       Solution Set of a System
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>지금까지는 해를 <em>구하는</em> 데 집중했다. 이제 한 걸음 물러나 <strong>해집합 전체의 구조</strong>를 본다 — 해가 무한히 많을 때 그 "무한"이 어떤 모양인지를 묻는 것이다.</p>
+        <p>핵심 통찰은 이것이다. 동차방정식 $A\mathbf{x}=\mathbf{0}$의 해집합은 항상 원점을 지나고, 비동차 $A\mathbf{x}=\mathbf{b}$의 해집합은 그것을 <strong>평행이동</strong>한 것이다. 즉 <strong>일반해 = 특수해 하나 + 동차해 전체</strong>. 이 구조 덕분에 무한히 많은 해를 매개변수 몇 개짜리 식으로 깔끔하게 적을 수 있다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 존재성·유일성 정리, 동차·비동차 시스템, 일반해의 매개변수 표현 $\mathbf{x}=\mathbf{p}+t_1\mathbf{v}_1+\cdots$.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -1335,6 +1325,13 @@ non-pivot column →  free variable
       Linear Combination (선형 결합)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 1~4는 연립방정식을 <strong>행(row) 관점</strong>에서 다뤘다 — 각 방정식을 한 줄씩 처리했다. 같은 식을 <strong>열(column) 관점</strong>으로 다시 읽으면 완전히 새로운 그림이 열린다.</p>
+        <p>$A\mathbf{x}=\mathbf{b}$를 $x_1\mathbf{a}_1+\cdots+x_n\mathbf{a}_n=\mathbf{b}$로 보면, 이것은 <strong>"주어진 벡터들을 적절히 섞어서 $\mathbf{b}$를 만들 수 있는가"</strong>라는 질문이 된다. 방정식 문제가 벡터를 조합하는 기하 문제로 번역되는 순간이고, 이후 Span·선형독립·기저로 이어지는 모든 개념이 여기서 출발한다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 선형결합과 Span의 정의, 벡터방정식과 연립방정식의 동치, 해집합의 분해 구조(특수해 + 동차해).</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -1504,6 +1501,13 @@ matrix equation       →   Ax = b 하나로 압축</pre>
       Span and Geometry
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 5에서 Span을 정의했다. 그런데 $\mathrm{Span}\{\mathbf{v}_1,\mathbf{v}_2,\ldots\}$는 <strong>실제로 어떻게 생긴 집합</strong>인가? 정의만으로는 와닿지 않는다.</p>
+        <p>답은 기하학적이다. 벡터 하나는 원점을 지나는 <strong>직선</strong>을, 독립인 둘은 <strong>평면</strong>을, 독립인 셋은 $\mathbb{R}^3$ <strong>전체</strong>를 만든다. 여기서 결정적인 것은 "몇 개를 모았는가"가 아니라 <strong>"몇 개가 서로 독립인가"</strong>가 차원을 정한다는 점이다 — 종속인 벡터를 아무리 더해도 Span은 커지지 않는다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> Span의 기하학적 모양, $A\mathbf{x}=\mathbf{b}$가 consistent할 조건과 $\mathrm{Col}\,A$, 선형 종속을 빠르게 판별하는 기준들.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -1777,6 +1781,13 @@ matrix equation       →   Ax = b 하나로 압축</pre>
       Transformation (변환)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>지금까지 행렬 $A$는 "연립방정식의 계수표"였다. 이 단원에서 관점이 한 번 더 바뀐다 — <strong>$A$를 벡터를 다른 벡터로 보내는 함수(변환)로 본다.</strong></p>
+        <p>이렇게 보면 $A\mathbf{x}=\mathbf{b}$는 "$\mathbf{b}$로 가는 입력 $\mathbf{x}$를 찾는 문제"가 되고, 회전·반사·확대 같은 기하학적 조작을 행렬로 표현할 수 있게 된다. 그리고 놀랍게도 선형변환은 <strong>표준기저의 상(image)만 알면 완전히 결정된다</strong> — 임의의 입력은 표준기저의 선형결합이고, 선형성이 그 결합을 그대로 보존하기 때문이다. 그 상들을 열에 나열한 것이 표준행렬이다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 선형변환의 두 조건과 필수 성질 $T(\mathbf{0})=\mathbf{0}$, 표준행렬 $A=[T(\mathbf{e}_1)\ \cdots\ T(\mathbf{e}_n)]$의 유도.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -2038,6 +2049,13 @@ $$T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})$$
       Linear Models (응용)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 7에서 선형변환과 표준행렬이라는 도구를 얻었다. 이 단원은 그 도구가 <strong>실제 문제에서 어떻게 쓰이는지</strong> 보여주는 응용 편이다.</p>
+        <p>영양소 배합처럼 "비율을 정하는 문제"는 그대로 $A\mathbf{x}=\mathbf{b}$가 되고, 인구 이동처럼 "매 기간 일정 비율로 변하는 문제"는 $\mathbf{x}_{k+1}=M\mathbf{x}_k$라는 <strong>차분방정식</strong>이 된다. 또 회전·반사·전단 같은 기하 변환은 각각 고정된 표준행렬을 가지며, 변환을 연달아 적용하는 것이 <strong>행렬을 곱하는 것과 정확히 같다</strong>는 사실이 드러난다 — 이것이 다음 단원에서 행렬 곱을 정의하는 근거가 된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 혼합 모델과 인구(차분방정식) 모델, $\mathbb{R}^2$의 주요 기하 변환 행렬, 합성 변환과 행렬 곱.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -2106,6 +2124,13 @@ $$T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})$$
       The Matrix Equation $A\mathbf{x} = \mathbf{b}$
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>앞에서 $A\mathbf{x}=\mathbf{b}$를 세 가지로 읽는 법을 배웠다 — 연립방정식(행), 열벡터의 선형결합(열), 선형변환(함수). 이 단원은 그 관점들을 하나로 묶어 <strong>"언제 해가 존재하는가"</strong>에 완결된 답을 준다.</p>
+        <p>결론은 네 조건이 <strong>모두 동치</strong>라는 것이다: 모든 $\mathbf{b}$에 대해 해가 있다 $\iff$ $A$의 모든 <em>행</em>에 pivot이 있다 $\iff$ $A$의 열이 $\mathbb{R}^m$을 span한다 $\iff$ $\mathbb{R}^m$의 모든 벡터가 $A$의 열의 선형결합이다. 계산 조건·기하 조건·대수 조건이 사실 한 가지 사실의 서로 다른 표현임을 확인하는 것이 핵심이며, 이 "동치 조건 묶음"의 발상이 Class 13의 IMT로 이어진다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 중첩 원리(superposition), 해 존재의 네 동치 조건(TFAE), $A\mathbf{x}$의 성분 계산(행-벡터 내적), spanning에 필요한 크기 조건.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -2298,6 +2323,13 @@ Ax는 m × 1</pre>
       Linear Independence (선형 독립(linearly independent))
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 6에서 "독립이면 Span의 차원이 올라간다"는 것을 기하적으로 봤다. 이제 그 개념을 <strong>정확한 정의</strong>로 세우고 계산 가능한 판별법으로 바꾼다.</p>
+        <p>정의는 간단하다: $c_1\mathbf{v}_1+\cdots+c_p\mathbf{v}_p=\mathbf{0}$의 해가 <strong>자명해뿐</strong>이면 독립. 중요한 것은 이 조건이 동차방정식 $A\mathbf{x}=\mathbf{0}$ 이야기와 완전히 같다는 점이다 — 따라서 독립성 판정이 이미 가진 행 축소 도구로 그대로 환원된다. 나아가 열의 독립성은 선형변환이 <strong>단사(one-to-one)</strong>인지와 정확히 대응한다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 선형독립의 정의와 자명해, 빠른 종속 판별 기준(영벡터 포함·개수 초과 등), 단사/전사와 행렬 성질의 연결, 차원 제약 정리.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약</div>
@@ -2534,6 +2566,13 @@ det(A) = 0
       Matrix Operations
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 1~10에서 행렬은 주로 "시스템을 담는 그릇"이었다. 이제 <strong>행렬 자체를 계산 대상</strong>으로 삼아 더하고 곱하는 대수 체계를 세운다.</p>
+        <p>특히 행렬 곱은 임의로 만든 규칙이 아니라 <strong>변환의 합성에서 유도된 정의</strong>다(Class 8). 그래서 $AB \ne BA$ 같은 낯선 성질이 생기는데, 이것은 "먼저 회전하고 반사"와 "먼저 반사하고 회전"의 결과가 다르다는 기하학적 사실이 그대로 반영된 것이다 — 행렬 곱의 비가환성은 결함이 아니라 현실의 반영이다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 전치행렬과 $(AB)^T=B^TA^T$, 행렬 곱의 정의와 열 관점 $AB=[A\mathbf{b}_1\ \cdots\ A\mathbf{b}_n]$, 비가환성의 주의점, 열-행 전개.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">★ 핵심 요약</div>
@@ -2770,6 +2809,13 @@ det(A) = 0
       Inverse of a Matrix (역행렬)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>스칼라 방정식 $ax=b$는 $a$로 나누어 $x=b/a$로 푼다. 그렇다면 행렬 방정식 $A\mathbf{x}=\mathbf{b}$에도 같은 일이 가능할까? 즉 <strong>"$A$로 나누는 것"에 해당하는 $A^{-1}$</strong>이 존재할까?</p>
+        <p>이 단원이 그 질문에 답한다. $2\times2$에서는 $ad-bc$라는 <strong>단 하나의 수</strong>가 가역성을 결정하고, 일반적으로 역행렬은 존재하면 <strong>유일</strong>하다. 또 행 연산 하나하나가 사실은 가역인 <strong>기본행렬을 곱하는 것</strong>과 같다는 사실이 밝혀지는데, 이것이 다음 단원에서 역행렬을 실제로 계산하는 알고리즘의 토대가 된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 가역행렬의 정의와 유일성 증명, $2\times2$ 역행렬 공식과 그 유도, $(AB)^{-1}=B^{-1}A^{-1}$ 등의 성질, 기본행렬(elementary matrix).</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">★ 핵심 요약</div>
@@ -3032,6 +3078,13 @@ R²가 아니라 직선으로 찌그러졌어!
       Invertible Matrix Theorem (IMT)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 1부터 여기까지, 우리는 서로 다른 맥락에서 사실상 <strong>같은 말을 반복</strong>해 왔다 — "pivot이 $n$개다", "열이 선형독립이다", "$A\mathbf{x}=\mathbf{0}$이 자명해만 갖는다", "단사다", "전사다". 각각은 다른 단원에서 따로 등장했기에 별개의 성질처럼 보였다.</p>
+        <p>이 단원의 역할은 그것들이 <strong>$n\times n$ 정사각행렬에서는 전부 하나의 성질(가역성)의 다른 얼굴</strong>임을 단 하나의 정리로 묶는 것이다. 덕분에 앞으로는 이 중 <em>가장 확인하기 쉬운 조건 하나만</em> 검사하면 나머지가 전부 따라온다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> $[A\mid I]\to[I\mid A^{-1}]$ 역행렬 계산 알고리즘, Invertible Matrix Theorem(IMT)의 동치 조건들과 활용법.</p>
+      </div>
+
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
         <div class="label">★ 핵심 요약</div>
@@ -3256,6 +3309,13 @@ R²가 아니라 직선으로 찌그러졌어!
       Block Matrix (블록 행렬)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 11에서 행렬 곱을 정의했지만, 실제 계산에서는 행렬이 너무 커서 성분을 하나하나 쫓아가기 어려운 경우가 많다. 더 큰 단위로 다룰 방법이 필요하다.</p>
+        <p>해법은 <strong>행렬을 성분이 아니라 덩어리(블록)로 보는 것</strong>이다. 핵심은 블록을 마치 하나의 숫자처럼 취급해도 <strong>곱셈 규칙이 그대로 성립</strong>한다는 사실이며, 덕분에 큰 행렬의 구조를 한눈에 파악하고 계산을 분할할 수 있다. 같은 맥락에서 $AB$를 rank-1 행렬들의 합으로 쪼개는 열-행 전개도 함께 다룬다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 내적($\mathbf{u}^T\mathbf{v}$, 스칼라)과 외적($\mathbf{u}\mathbf{v}^T$, rank-1 행렬)의 구분, 열-행 전개, 블록 행렬 곱셈, 블록 상삼각 행렬의 역행렬 공식.</p>
+      </div>
+
 
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
@@ -3452,6 +3512,13 @@ x → (B로 변환) → Bx → (A로 변환) → A(Bx)
       LU Factorization
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>실무에서는 같은 계수행렬 $A$에 대해 $\mathbf{b}$만 바꿔가며 $A\mathbf{x}=\mathbf{b}$를 수십·수백 번 푸는 일이 흔하다. 그때마다 처음부터 행 축소를 반복하는 것은 막대한 낭비다.</p>
+        <p>LU 분해는 그 낭비를 없앤다. <strong>비싼 작업(행 축소)은 단 한 번만</strong> 수행해 $A=LU$로 저장해 두면, 이후에는 전진 대입($L\mathbf{y}=\mathbf{b}$)과 후진 대입($U\mathbf{x}=\mathbf{y}$) 두 번으로 끝난다. 삼각행렬 방정식은 위에서 아래로(또는 아래에서 위로) 차례로 대입만 하면 풀리기 때문이다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> LU 분해의 정의와 $L$·$U$의 구조, $L$이 항상 가역인 이유($\det L=1$), 전진·후진 대입을 이용한 반복 풀이, 분해 알고리즘의 구체적 절차.</p>
+      </div>
+
       <!-- ══ 핵심 개념 1: LU 분해 정의 ══ -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약 1 — LU 분해 정의</div>
@@ -3659,6 +3726,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Permuted LU (PA = LU)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 15의 LU 분해에는 조건이 하나 붙어 있었다 — <strong>행 교환 없이</strong> 행 축소가 가능해야 한다는 것이다. 그런데 피벗 자리에 $0$이 오면 교환이 불가피하고, 설령 $0$이 아니더라도 <em>아주 작은 수</em>가 오면 더 심각한 문제가 생긴다.</p>
+        <p>컴퓨터 계산에서 작은 수로 나누면 multiplier가 거대해지고 반올림 오차가 <strong>폭발적으로 증폭</strong>되기 때문이다. 그래서 실제 알고리즘은 각 열에서 절댓값이 가장 큰 원소를 일부러 피벗 자리로 끌어온다(<strong>부분 피벗팅</strong>). 이때 생기는 행 교환을 순열행렬 $P$에 기록하면 분해가 $PA=LU$ 형태로 확장된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 부분 피벗팅과 수치 안정성(오차 증폭 예시), 순열행렬의 정의와 성질, $PA=LU$ 분해 및 이를 이용한 $A\mathbf{x}=\mathbf{b}$ 풀이.</p>
+      </div>
+
       <!-- ══ 핵심 개념 1: Partial Pivoting ══ -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약 1 — Partial Pivoting (부분 피벗팅)</div>
@@ -3938,6 +4012,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Vector Spaces and Subspaces
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>지금까지 다룬 대상은 $\mathbb{R}^n$의 벡터, 즉 <strong>숫자를 나열한 것</strong>이었다. 그런데 행렬·다항식·함수에도 덧셈과 스칼라배가 정의되고, 놀랍게도 그들 역시 선형결합·독립·Span 같은 개념이 똑같이 통한다.</p>
+        <p>그렇다면 질문이 생긴다 — "$\mathbb{R}^n$의 성질"이라 믿었던 것 중 <strong>무엇이 진짜 본질인가?</strong> 답은 <strong>10가지 공리</strong>다. 이 공리만 만족하면 무엇이든 벡터공간이고, 지금까지 증명한 정리들이 전부 그대로 성립한다. 구체적 대상에서 구조만 뽑아내는 <strong>추상화</strong>가 여기서 일어나며, 덕분에 한 번의 증명이 수많은 공간에 동시에 적용된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 벡터공간의 10가지 공리와 다양한 예시, 공리에서 유도되는 기본 사실들의 증명, 부분공간(subspace)의 정의와 판별.</p>
+      </div>
+
       <!-- ══ 핵심 개념 1: Vector Space 정의 & 10가지 공리 ══ -->
       <div class="note-block">
         <div class="label">⚡ 핵심 요약 1 — Vector Space 정의 & 10가지 공리</div>
@@ -4214,10 +4295,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Determinants (행렬식)
     </div>
     <div class="section-body">
-      <div class="note-block">
-        <div class="label">📌 이 개념의 의의</div>
-        <p>행렬식 $\det A$는 단 하나의 수로 <strong>세 가지를 동시에</strong> 포착한다: ① 가역성($\det A \neq 0$ ↔ $A$ 가역), ② 열벡터들이 만드는 평행사변형/평행육면체의 넓이·부피, ③ 선형변환 $T(\mathbf{x})=A\mathbf{x}$의 부피 변환 배율 $|\det A|$. Cramer's rule·역행렬 공식·기하학적 해석이 모두 $\det A$에서 출발한다.</p>
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 12~13에서 가역성이 핵심임을 보았지만, 주어진 행렬이 가역인지 판단하려면 결국 <strong>행 축소를 끝까지 해 봐야</strong> 했다. "행렬을 보고 단 하나의 수로 가역성을 말할 수는 없을까?"</p>
+        <p>그 수가 바로 <strong>행렬식</strong>이다. 행렬식 $\det A$는 하나의 수로 <strong>세 가지를 동시에</strong> 포착한다: ① 가역성($\det A\neq0 \iff A$ 가역), ② 열벡터들이 만드는 평행사변형·평행육면체의 <strong>넓이·부피</strong>, ③ 선형변환 $T(\mathbf{x})=A\mathbf{x}$의 <strong>부피 변환 배율</strong> $|\det A|$. 이후의 크래머 법칙·역행렬 공식·기하학적 해석이 모두 $\det A$에서 출발한다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 여인수 전개(cofactor expansion)에 의한 정의, $2\times2$·$3\times3$ 공식, $0$이 많은 행·열을 골라 전개하는 요령, 삼각행렬의 행렬식, $\det A=\det A^T$.</p>
       </div>
+
       <div class="def-block">
         <div class="label">핵심</div>
         <p>$\det A \neq 0 \iff A$가 invertible이다.</p>
@@ -4243,34 +4327,8 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       <p>$2\times2$: $\det\begin{bmatrix}a&b\\c&d\end{bmatrix} = ad - bc$</p>
       <p>$3\times3$: 사루스(Sarrus) 법칙 또는 cofactor expansion 사용.</p>
 
-      <div class="deepdive-block">
-        <p class="deepdive-label">📐 개념 심화 — 행렬식 계산법</p>
-        <p class="deepdive-intro"><strong>행렬식 $\det A$는 정방행렬 $A$의 가역성을 하나의 스칼라 값으로 요약하는 함수로, $\det A \neq 0 \iff A$ 가역이다.</strong> 여인수 전개(cofactor expansion)로 재귀적으로 계산하며, 0이 많은 행(또는 열)을 기준으로 전개하면 계산량을 크게 줄일 수 있다. 삼각행렬의 행렬식은 대각 원소의 곱으로 즉시 구한다.</p>
-        <div class="def-block">
-          <div class="label">여인수 전개(cofactor expansion) 공식</div>
-          <p>$n \times n$ 행렬 $A$의 행렬식 — 임의의 행 $i$에 대한 전개:</p>
-          <p>$\det A = \sum_{j=1}^{n} (-1)^{i+j} a_{ij} M_{ij} = \sum_{j=1}^n a_{ij} C_{ij}$</p>
-          <p>$M_{ij}$: $i$행 $j$열 제거 후의 $(n-1)\times(n-1)$ 소행렬식(minor)<br>
-          $C_{ij} = (-1)^{i+j} M_{ij}$: 여인수(cofactor)</p>
-          <p>부호 패턴 — $(-1)^{i+j}$ 결과:</p>
-          $$\begin{bmatrix}+&-&+&\cdots\\-&+&-&\cdots\\+&-&+&\cdots\\\vdots&&&\ddots\end{bmatrix}$$
-        </div>
-        <div class="example-block">
-          <div class="label">3열로 여인수 전개 — 0이 많은 열 활용</div>
-          <p>$A=\begin{bmatrix}1&5&0\\2&4&-1\\0&-2&0\end{bmatrix}$ — 3열에 0이 두 개:</p>
-          <p>$\det A = 0\cdot C_{13} + (-1)\cdot C_{23} + 0\cdot C_{33}$<br>
-          $= (-1)\cdot(-1)^{2+3}\det\begin{bmatrix}1&5\\0&-2\end{bmatrix}$<br>
-          $= (-1)\cdot(-1)\cdot[(1)(-2)-(5)(0)] = 1\cdot(-2) = -2$</p>
-        </div>
-        <div class="thm-block">
-          <div class="label">삼각행렬의 행렬식</div>
-          <p>상삼각 또는 하삼각 행렬의 행렬식 = 대각 원소들의 곱:<br>
-          $\det\begin{bmatrix}a_{11}&\cdots&*\\0&\ddots&\vdots\\0&0&a_{nn}\end{bmatrix} = a_{11}\cdot a_{22}\cdots a_{nn}$</p>
-          <p>특히 $\det I = 1$. LU 분해 시: $\det A = \det L \cdot \det U = 1 \cdot \det U = u_{11}u_{22}\cdots u_{nn}$</p>
-        </div>
-      
-        <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#18_Determinants_handout.pdf</code> — <strong>pp. 1–3 전체</strong><br><span class="pdf-ref-detail">p.1 여인수 전개 · p.2 삼각행렬 행렬식 &amp; 가역성 · p.3 3×3 단축법</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§3.1 Introduction to Determinants</strong> — <strong>pp. 196–202</strong><span class="tb-ref-detail"> (여인수 전개, 삼각행렬 det, 가역성)</span></span></div>
-      </div>
+      <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#18_Determinants_handout.pdf</code> — <strong>pp. 1–3 전체</strong><br><span class="pdf-ref-detail">p.1 여인수 전개 · p.2 삼각행렬 행렬식 &amp; 가역성 · p.3 3×3 단축법</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§3.1 Introduction to Determinants</strong> — <strong>pp. 196–202</strong><span class="tb-ref-detail"> (여인수 전개, 삼각행렬 det, 가역성)</span></span></div>
+
 
       <div class="practice-section">
         <div class="practice-label">📝 Practice #18 · Determinants</div>
@@ -4388,10 +4446,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Properties of Determinants
     </div>
     <div class="section-body">
-      <div class="note-block">
-        <div class="label">📌 이 개념의 의의</div>
-        <p>행 연산과 $\det$의 관계를 이용하면 <strong>행 축소로 $\det$를 빠르게 계산</strong>할 수 있다 — 행렬의 크기가 커져도 효율적으로 계산 가능하며, cofactor expansion보다 훨씬 빠르다. 더 중요한 것은 $\det(AB)=\det A \cdot \det B$로, invertible 여부가 행렬 곱에서 보존됨을 보장하고($A$ invertible $\Leftrightarrow \det A \neq 0$), 선형변환의 부피 배율이 합성 시 곱해진다는 기하학적 사실이 뒤따른다.</p>
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 18의 여인수 전개는 정의로는 완벽하지만 <strong>계산에는 치명적</strong>이다 — $n\times n$ 행렬에서 항의 개수가 $n!$로 폭증한다. $4\times4$만 해도 $24$항, $10\times10$이면 $300$만 항이 넘는다.</p>
+        <p>해법은 이미 우리 손에 있다. <strong>행 연산이 행렬식을 어떻게 바꾸는지</strong>만 알면, 행 축소로 삼각행렬을 만든 뒤 대각원소를 곱하면 끝이다 — 여인수 전개와 비교할 수 없이 빠르다. 여기에 더해 $\det(AB)=\det A\cdot\det B$라는 성질은, 가역성이 행렬 곱에서 보존되고 선형변환의 부피 배율이 합성 시 곱해진다는 기하학적 사실을 함께 담고 있다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 세 가지 행 연산과 행렬식의 변화, 기본행렬의 행렬식, $\det(AB)=\det A\cdot\det B$와 그 따름정리.</p>
       </div>
+
       <h3>행 연산과 행렬식</h3>
       <div class="thm-block">
         <div class="label">기본 행렬의 행렬식</div>
@@ -4413,34 +4474,8 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
         <p>$B$가 $A$에 $k$번의 행 교환으로 얻어졌으면: $\det B = (-1)^k \det A$</p>
       </div>
 
-      <div class="deepdive-block">
-        <p class="deepdive-label">📐 개념 심화 — 행렬식의 성질과 행 연산</p>
-        <p class="deepdive-intro"><strong>행렬식은 행 연산에 대해 예측 가능한 방식으로 변화하며, 이를 이용하면 행 축소로 $\det A$를 효율적으로 계산할 수 있다.</strong> 행 교환 시 부호 반전, 스케일링 시 비례, 배수 더하기 시 불변이라는 세 규칙을 적용한다. 가장 중요한 성질은 $\det(AB)=\det A \cdot \det B$로, 행렬식이 선형변환에 의한 부피 변환 배율을 나타냄을 의미한다.</p>
-        <div class="thm-block">
-          <div class="label">행 연산과 행렬식 변화</div>
-          <p>① 두 행 교환 ($R_i \leftrightarrow R_j$): $\det \to -\det$ (부호 반전)<br>
-          ② 한 행에 상수 $k$ 곱 ($R_i \leftarrow kR_i$): $\det \to k\cdot\det$<br>
-          ③ 배수 더하기 ($R_i \leftarrow R_i + cR_j$): $\det$ 변화 없음</p>
-          <p>따라서 행 축소로 상삼각 $U$ 생성 시:<br>
-          $\det A = (-1)^s \cdot \dfrac{\det U}{k_1 k_2 \cdots} = (-1)^s \cdot \dfrac{u_{11}u_{22}\cdots u_{nn}}{k_1\cdots}$<br>
-          ($s$: 행 교환 횟수, $k_i$: 스케일링 배수)</p>
-        </div>
-        <div class="thm-block">
-          <div class="label">$\det(AB) = \det A \cdot \det B$ 증명 스케치</div>
-          <p><strong>경우 1 — $A$ 가역:</strong> $A = E_1 E_2 \cdots E_k$ (기본행렬의 곱)<br>
-          각 기본행렬 $E$: $\det(EB) = \det(E)\det(B)$ (행 연산 효과)<br>
-          $\det(AB) = \det(E_1)\cdots\det(E_k)\det(B) = \det(A)\det(B)$ $\square$</p>
-          <p><strong>경우 2 — $A$ 비가역:</strong> $AB$도 비가역 → $\det(AB)=0=0\cdot\det(B)=\det(A)\det(B)$ $\square$</p>
-        </div>
-        <div class="note-block">
-          <div class="label">따름 정리</div>
-          <p>• $\det(A^{-1}) = \dfrac{1}{\det A}$ &nbsp;&nbsp; (∵ $\det(AA^{-1})=\det I=1$)<br>
-          • $\det(A^T) = \det A$ &nbsp;&nbsp; (행과 열의 대칭적 역할)<br>
-          • $A$ 가역 $\iff$ $\det A \neq 0$</p>
-        </div>
-      
-        <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#19_Determinants_property_handout.pdf</code> — <strong>pp. 1–3 전체</strong><br><span class="pdf-ref-detail">p.1 행 연산과 행렬식 · p.2 행 축소 계산 · p.3 det(AB) 증명</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§3.2 Properties of Determinants</strong> — <strong>pp. 203–211</strong><span class="tb-ref-detail"> (행 연산과 det, det(AB)=det(A)det(B) 증명)</span></span></div>
-      </div>
+      <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#19_Determinants_property_handout.pdf</code> — <strong>pp. 1–3 전체</strong><br><span class="pdf-ref-detail">p.1 행 연산과 행렬식 · p.2 행 축소 계산 · p.3 det(AB) 증명</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§3.2 Properties of Determinants</strong> — <strong>pp. 203–211</strong><span class="tb-ref-detail"> (행 연산과 det, det(AB)=det(A)det(B) 증명)</span></span></div>
+
 
       <div class="practice-section">
         <div class="practice-label">📝 Practice #19 · Properties of Determinants</div>
@@ -4532,10 +4567,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Cramer's Rule & Geometric Interpretation
     </div>
     <div class="section-body">
-      <div class="note-block">
-        <div class="label">📌 이 개념의 의의</div>
-        <p>크래머의 법칙은 연립방정식의 해 각 성분을 $\det$의 비율로 명시적으로 표현하여, <strong>해가 계수에 어떻게 의존하는지(감도 분석)</strong>를 드러낸다. 실용 계산보다 이론적 분석(제어이론의 전달함수, 매개변수 의존성 연구)에 쓰이며, $A^{-1} = \frac{1}{\det A}\mathrm{adj}\,A$를 통해 역행렬·넓이·부피를 하나의 체계로 연결하는 구심점이다.</p>
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 18~19에서 행렬식의 계산법과 성질을 갖췄다. 이제 <strong>그것으로 무엇을 할 수 있는지</strong> 본다.</p>
+        <p>크래머의 법칙은 해의 각 성분을 <strong>행렬식의 비</strong>로 명시적으로 써 준다. 실제 수치 계산에는 행 축소가 훨씬 빠르지만, 이 공식은 <strong>"해가 계수에 어떻게 의존하는가"</strong>를 수식 자체로 드러내기 때문에 이론적 분석(감도 분석, 제어이론의 전달함수, 매개변수 의존성 연구)에서 가치가 있다. 또 $A^{-1}=\frac{1}{\det A}\mathrm{adj}\,A$는 역행렬·넓이·부피를 하나의 체계로 연결하는 구심점이 된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 크래머의 법칙과 $2\times2$ 계산 예시, 수반행렬(adjugate)에 의한 역행렬 공식, 행렬식과 넓이·부피, 선형변환의 기하학적 성질.</p>
       </div>
+
       <div class="thm-block">
         <div class="label">Cramer's Rule</div>
         <p>$A$가 invertible한 $n \times n$ 행렬이고 $\mathbf{b} \in \mathbb{R}^n$이면, $A\mathbf{x} = \mathbf{b}$의 해의 $i$번째 성분은:</p>
@@ -4567,49 +4605,8 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
         $$\{\text{volume of }T(S)\} = |\det A| \cdot \{\text{volume of }S\}$$
         <p>즉, <strong>선형변환은 모든 영역의 넓이(부피)를 $|\det A|$배 스케일한다.</strong> 평행사변형뿐 아니라 유한 넓이(부피)를 가진 임의의 형태에 성립.</p>
       </div>
-      <div class="deepdive-block">
-        <p class="deepdive-label">📐 개념 심화 — 크래머의 법칙과 기하학적 응용</p>
-        <p class="deepdive-intro"><strong>크래머의 법칙은 가역 연립방정식 $A\mathbf{x}=\mathbf{b}$의 해 각 성분을 행렬식의 비율로 표현하는 공식이다.</strong> 이론적으로 중요하지만 $O(n!)$ 계산 비용으로 대형 시스템에는 비효율적이다. 행렬식의 기하학적 해석(평행사변형 넓이, 평행육면체 부피)과 수반행렬(adjugate)을 통한 역행렬 공식 $A^{-1}=\frac{1}{\det A}\mathrm{adj}\,A$로도 연결된다.</p>
-        <div class="thm-block">
-          <div class="label">크래머의 법칙(Cramer's Rule)</div>
-          <p>$A$가 가역 $n\times n$, $A\mathbf{x}=\mathbf{b}$의 유일한 해의 $i$번째 성분:</p>
-          <p>$x_i = \dfrac{\det A_i(\mathbf{b})}{\det A}$</p>
-          <p>$A_i(\mathbf{b})$: $A$의 $i$번째 열을 $\mathbf{b}$로 교체한 행렬.</p>
-          <p><em>실용성:</em> 이론적으로 중요하나 계산 비용 $O(n! )$ → 대형 시스템엔 행 축소가 훨씬 효율적.</p>
-        </div>
-        <div class="example-block">
-          <div class="label">$2\times2$ 크래머의 법칙 계산</div>
-          <p>$\begin{bmatrix}3&-2\\4&1\end{bmatrix}\mathbf{x}=\begin{pmatrix}5\\7\end{pmatrix}$</p>
-          <p>$\det A = 3\cdot1-(-2)\cdot4 = 3+8=11$<br>
-          $x_1 = \dfrac{\det\begin{bmatrix}5&-2\\7&1\end{bmatrix}}{11} = \dfrac{5+14}{11} = \dfrac{19}{11}$<br>
-          $x_2 = \dfrac{\det\begin{bmatrix}3&5\\4&7\end{bmatrix}}{11} = \dfrac{21-20}{11} = \dfrac{1}{11}$</p>
-        </div>
-        <div class="thm-block">
-          <div class="label">행렬식과 넓이/부피</div>
-          <p>$\mathbb{R}^2$: $\mathbf{a},\mathbf{b}$로 이루어진 평행사변형의 넓이 $= |\det[\mathbf{a}\;\mathbf{b}]|$<br>
-          $\mathbb{R}^3$: $\mathbf{a},\mathbf{b},\mathbf{c}$로 이루어진 평행육면체의 부피 $= |\det[\mathbf{a}\;\mathbf{b}\;\mathbf{c}]|$<br>
-          선형변환 $T(\mathbf{x})=A\mathbf{x}$에 의한 넓이 변환 배율 $= |\det A|$</p>
-        </div>
-        <div class="thm-block">
-          <div class="label">Theorem 10 &mdash; 선형변환과 넓이/부피 배율 (증명 아이디어)</div>
-          <p><strong>핵심:</strong> 선형변환 $T(\mathbf{x})=A\mathbf{x}$는 어떤 유한 넓이(부피) 영역 $S$에 대해서도<br>
-          $\{\text{area of }T(S)\} = |\det A|\cdot\{\text{area of }S\}$를 만족한다.</p>
-          <p><strong>증명 아이디어 (평행사변형의 경우):</strong><br>
-          원점의 평행사변형 $S = \{s_1\mathbf{b}_1 + s_2\mathbf{b}_2 \mid 0 \le s_1, s_2 \le 1\}$에 대해 $T$에 의한 상(image)은:</p>
-          $$T(s_1\mathbf{b}_1 + s_2\mathbf{b}_2) = s_1 A\mathbf{b}_1 + s_2 A\mathbf{b}_2$$
-          <p>$T(S)$는 행렬 $AB$ ($B=[\mathbf{b}_1\;\mathbf{b}_2]$)의 열들로 만들어진 평행사변형. Theorem 9와 행렬식 곱 성질에 의해:</p>
-          $$\text{area of }T(S) = |\det AB| = |\det A|\,|\det B| = |\det A| \cdot \text{area of }S$$
-          <p><strong>일반 영역 확장:</strong> 임의의 유한 넓이 영역은 작은 정사각형들로 근사할 수 있다. 각 정사각형의 상이 $|\det A|$배의 넓이를 가지므로, 극한 논증에 의해 일반 영역에도 성립.<br>
-          ⚠️ <em>$|\det A|=0$이면 $T$가 공간을 찌그러뜨려 넓이/부피 $=0$.</em></p>
-        </div>
-<div class="def-block">
-          <div class="label">수반행렬(adjugate)과 역행렬 공식</div>
-          <p>$\mathrm{adj}\,A = (C_{ij})^T$ (여인수 행렬의 전치)<br>
-          $A^{-1} = \dfrac{1}{\det A}\,\mathrm{adj}\,A$</p>
-        </div>
-      
-        <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#20_Cramer_handout.pdf</code> — <strong>pp. 1–4 전체</strong><br><span class="pdf-ref-detail">p.1–2 크래머의 법칙 &amp; 수반행렬 · p.3 넓이/부피 · p.4 변환 부피 공식</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§3.3 Cramer's Rule, Volume, LT</strong> — <strong>pp. 212–220</strong><span class="tb-ref-detail"> (크래머의 법칙, 넓이/부피, 수반행렬)</span></span></div>
-      </div>
+      <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#20_Cramer_handout.pdf</code> — <strong>pp. 1–4 전체</strong><br><span class="pdf-ref-detail">p.1–2 크래머의 법칙 &amp; 수반행렬 · p.3 넓이/부피 · p.4 변환 부피 공식</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§3.3 Cramer's Rule, Volume, LT</strong> — <strong>pp. 212–220</strong><span class="tb-ref-detail"> (크래머의 법칙, 넓이/부피, 수반행렬)</span></span></div>
+
 
 
       <div class="practice-section">
@@ -4738,10 +4735,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Null Space &amp; Column Space
     </div>
     <div class="section-body">
-      <div class="note-block">
-        <div class="label">📌 이 개념의 의의</div>
-        <p>$\mathrm{Nul}\,A$와 $\mathrm{Col}\,A$는 선형변환 $T(\mathbf{x})=A\mathbf{x}$의 본질적 구조를 드러내는 두 부분공간이다: <strong>"무엇이 $\mathbf{0}$으로 사라지는가"</strong>(Nul A = 커널)와 <strong>"어디에 도달할 수 있는가"</strong>(Col A = 치역).</p>
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 17에서 부분공간을 추상적으로 정의했다. 그런데 정의만으로는 와닿지 않는다 — <strong>실제로 중요한 부분공간은 어디서 오는가?</strong></p>
+        <p>답은 <strong>행렬 하나하나가 두 개의 중요한 부분공간을 거느린다</strong>는 것이다. $\mathrm{Nul}\,A$와 $\mathrm{Col}\,A$는 선형변환 $T(\mathbf{x})=A\mathbf{x}$의 본질적 구조를 드러낸다: <strong>"무엇이 $\mathbf{0}$으로 사라지는가"</strong>($\mathrm{Nul}\,A$ = 커널)와 <strong>"어디에 도달할 수 있는가"</strong>($\mathrm{Col}\,A$ = 치역). 앞서 따로 다뤘던 유일성 논의와 존재성 논의가 이 두 공간의 언어로 통합된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> $\mathrm{Nul}\,A$와 $\mathrm{Col}\,A$의 정의와 핵심 차이, 각각이 속한 공간($\mathbb{R}^n$ vs $\mathbb{R}^m$), 추상 선형변환의 커널(미분 연산자 예시 포함).</p>
       </div>
+
       <div class="def-block">
         <div class="label">정의 · Null Space (영공간(null space))</div>
         $$\text{Nul}\, A = \{\mathbf{x} \in \mathbb{R}^n : A\mathbf{x} = \mathbf{0}\}$$
@@ -4948,10 +4948,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Basis and Coordinates (기저와 좌표계)
     </div>
     <div class="section-body">
-      <div class="note-block">
-        <div class="label">📌 이 개념의 의의</div>
-        <p>기저는 벡터공간에 <strong>좌표계를 부여하는 최소한의 뼈대</strong>로, 선형 독립(중복 없음)과 전체 Span(누락 없음)을 동시에 만족해야 한다. 기저를 하나 고정하면 추상 벡터공간 $V$가 익숙한 $\mathbb{R}^n$과 동형(isomorphic)이 되어, 함수·다항식 등 추상 공간의 문제를 좌표 계산으로 해결할 수 있다. 이 좌표 변환 관점은 이후 행렬의 대각화·고유값·선형변환의 행렬 표현에서 핵심으로 등장한다.</p>
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 21에서 부분공간을 얻었지만, 부분공간은 보통 <strong>무한히 많은 벡터</strong>를 담고 있다. 그 전체를 어떻게 <strong>유한한 정보</strong>로 기술할 것인가?</p>
+        <p><strong>기저</strong>가 그 답이다. 기저는 벡터공간에 좌표계를 부여하는 최소한의 뼈대로, <strong>선형독립(중복 없음)</strong>과 <strong>Span(누락 없음)</strong>을 동시에 만족해야 한다. 기저를 하나 고정하면 모든 벡터가 좌표 하나로 <em>유일하게</em> 표현되고, 그 순간 추상 벡터공간 $V$가 익숙한 $\mathbb{R}^n$과 동형이 되어 함수·다항식 문제를 좌표 계산으로 풀 수 있게 된다. 이 좌표 관점은 선형대수 2의 대각화·고유값에서 핵심으로 다시 등장한다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 기저의 정의와 예시, pivot column으로 $\mathrm{Col}\,A$의 기저 구하기, 유일 표현 정리(Unique Representation Theorem), 좌표계와 좌표벡터.</p>
       </div>
+
 
       <div class="def-block">
         <div class="label">정의 · 기저 (Basis)</div>
@@ -5015,64 +5018,8 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
         </ol>
       </div>
 
-      <div class="deepdive-block">
-        <p class="deepdive-label">📐 개념 심화 — 기저와 좌표계의 핵심 원리</p>
-        <p class="deepdive-intro"><strong>기저(basis)는 벡터공간에 좌표계를 부여하는 최소한의 '자'이다 — 선형 독립이어서 중복 없이, Span 전체여서 누락 없이 공간 전체를 표현한다.</strong> 기저를 하나 고정하면 모든 벡터가 유일한 좌표 벡터 $[\mathbf{x}]_{\mathcal{B}}$를 갖게 되어, 추상 벡터공간 $V$가 익숙한 $\mathbb{R}^n$과 완전히 같은 구조(동형)를 갖게 된다.</p>
+      <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#22_Basis_coordinates_handout.pdf</code> — <strong>pp. 1–5 전체</strong><br><span class="pdf-ref-detail">p.1–2 선형독립 &amp; 기저 정의 · p.2–3 ColA 기저, 고유 표현 정리 · p.3–5 좌표계, 좌표 사상</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§4.3 Linearly Independent Sets; Bases</strong> — <strong>pp. 246–254</strong> / <strong>§4.4 Coordinate Systems</strong> — <strong>pp. 255–263</strong><span class="tb-ref-detail"> (기저 정의, ColA 기저, 고유 표현 정리, B-좌표, 동형)</span></span></div>
 
-        <div class="def-block">
-          <div class="label">기저의 두 조건 — 왜 둘 다 필요한가</div>
-          <p>기저 $\mathcal{B}$는 <strong>선형 독립</strong>이면서 <strong>전체를 span</strong>해야 한다. 하나라도 빠지면:</p>
-          <p>① <em>선형 독립 아님 (종속)</em>: 벡터 하나가 다른 것들의 조합이므로 표현이 유일하지 않음 → 좌표계 붕괴<br>
-          ② <em>Span 부족</em>: 공간 일부가 표현 불가 → 좌표 없는 영역 발생</p>
-          <p>기저 = "딱 충분한 수의, 서로 독립적인 벡터들"</p>
-        </div>
-
-        <div class="example-block">
-          <div class="label">Col A의 기저 — pivot column을 A에서 뽑는 이유</div>
-          <p>예시: $A = \begin{bmatrix}1&4&0&2&-1\\3&12&1&5&5\\2&8&1&3&2\\5&20&2&8&8\end{bmatrix}$</p>
-          <p><strong>Step 1:</strong> 행 축소하여 echelon form $U$를 구한다.</p>
-          <p class='sol-step'>$U = \begin{bmatrix}1&4&0&2&0\\0&0&1&-1&0\\0&0&0&0&1\\0&0&0&0&0\end{bmatrix}$ — pivot columns: 1열, 3열, 5열</p>
-          <p><strong>Step 2:</strong> <em>원래 행렬 $A$</em>의 1열, 3열, 5열을 선택한다.</p>
-          <p class='sol-step'>$\text{Basis for Col}\,A = \left\{\begin{bmatrix}1\\3\\2\\5\end{bmatrix},\, \begin{bmatrix}0\\1\\1\\2\end{bmatrix},\, \begin{bmatrix}-1\\5\\2\\8\end{bmatrix}\right\}$</p>
-          <p><strong>왜 $U$의 pivot column을 쓰면 안 되는가?</strong><br>
-          행 연산은 열들 사이의 <em>선형 종속 관계</em>(어떤 열이 다른 열들의 결합인지)는 바꾸지 않는다.<br>
-          그러나 열벡터 <em>자체</em>는 바꾼다. 따라서 $U$의 pivot column은 $\text{Col}\,U$의 기저일 뿐, $\text{Col}\,A$의 기저가 아니다.<br>
-          즉, <strong>$\text{Col}\,A \neq \text{Col}\,U$</strong> (but $\text{Nul}\,A = \text{Nul}\,U$는 성립).</p>
-        </div>
-
-        <div class="example-block">
-          <div class="label">B-좌표 구하기 — 다항식 공간 예시</div>
-          <p>$\mathcal{B} = \{1+t,\; 1+t^2,\; t+t^2\}$가 $P_2$의 기저일 때, $p(t) = 6+3t-t^2$의 $\mathcal{B}$-좌표를 구하라.</p>
-          <p><strong>설정:</strong> $c_1(1+t) + c_2(1+t^2) + c_3(t+t^2) = 6+3t-t^2$</p>
-          <p class='sol-step'>상수항: $c_1 + c_2 = 6$<br>
-          $t$-항: $c_1 + c_3 = 3$<br>
-          $t^2$-항: $c_2 + c_3 = -1$</p>
-          <p class='sol-step'>연립방정식 풀기: $c_2 = 6-c_1$, $c_3 = 3-c_1$을 셋째 식에 대입<br>
-          $(6-c_1)+(3-c_1) = -1 \;\Rightarrow\; 9-2c_1=-1 \;\Rightarrow\; c_1=5$<br>
-          $\Rightarrow c_2=1,\; c_3=-2$</p>
-          <p class='sol-step'>$$[p(t)]_{\mathcal{B}} = \begin{bmatrix}5\\1\\-2\end{bmatrix}$$</p>
-          <p><em>해석: $p(t) = 5(1+t) + 1(1+t^2) + (-2)(t+t^2)$ — 확인: $5+t\cdot5 + 1+t^2 - 2t - 2t^2 = 6+3t-t^2$ ✓</em></p>
-        </div>
-
-        <div class="thm-block">
-          <div class="label">좌표 사상의 의미 — 동형(Isomorphism)</div>
-          <p>사상 $\varphi: V \to \mathbb{R}^n,\; \mathbf{x} \mapsto [\mathbf{x}]_{\mathcal{B}}$는 동형사상이다:</p>
-          <p>$\varphi(\mathbf{u}+\mathbf{v}) = \varphi(\mathbf{u})+\varphi(\mathbf{v})$ (덧셈 보존)<br>
-          $\varphi(c\mathbf{u}) = c\,\varphi(\mathbf{u})$ (스칼라 곱 보존)<br>
-          $\varphi$는 전단사(bijective)</p>
-          <p>$\Rightarrow$ $\dim V = n$인 모든 벡터공간은 $\mathbb{R}^n$과 대수적으로 동일한 구조를 가진다.</p>
-          <p>예: $P_2 \cong \mathbb{R}^3$, $\mathbb{R}^{2\times2} \cong \mathbb{R}^4$</p>
-        </div>
-
-        <div class="def-block">
-          <div class="label">$\mathbb{R}^n$에서 B-좌표 계산 — 역행렬 이용</div>
-          <p>$\mathcal{B} = \{\mathbf{b}_1, \ldots, \mathbf{b}_n\}$이 $\mathbb{R}^n$의 기저일 때, $P_{\mathcal{B}} = [\mathbf{b}_1 \mid \cdots \mid \mathbf{b}_n]$으로 놓으면:</p>
-          $$[\mathbf{x}]_{\mathcal{B}} = P_{\mathcal{B}}^{-1}\mathbf{x}$$
-          <p>즉 연립방정식 $P_{\mathcal{B}}\mathbf{c} = \mathbf{x}$를 풀면 된다. 확대 행렬 $[P_{\mathcal{B}} \mid \mathbf{x}]$를 행 축소.</p>
-        </div>
-
-        <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#22_Basis_coordinates_handout.pdf</code> — <strong>pp. 1–5 전체</strong><br><span class="pdf-ref-detail">p.1–2 선형독립 &amp; 기저 정의 · p.2–3 ColA 기저, 고유 표현 정리 · p.3–5 좌표계, 좌표 사상</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§4.3 Linearly Independent Sets; Bases</strong> — <strong>pp. 246–254</strong> / <strong>§4.4 Coordinate Systems</strong> — <strong>pp. 255–263</strong><span class="tb-ref-detail"> (기저 정의, ColA 기저, 고유 표현 정리, B-좌표, 동형)</span></span></div>
-      </div>
 
       <div class="practice-section">
         <div class="practice-label">📝 Practice #22 · Col A &amp; Ker T</div>
@@ -5275,10 +5222,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       The Dimension of a Vector Space (차원)
     </div>
     <div class="section-body">
-      <div class="note-block">
-        <div class="label">📌 이 개념의 의의</div>
-        <p><strong>차원(dimension)</strong>은 벡터공간을 기술하는 데 필요한 "최소한의 벡터 개수"다. 동형사상(isomorphism)이 추상 벡터공간과 $\mathbb{R}^n$을 연결한다는 사실, 그리고 모든 기저의 크기는 동일하다는 정리가 차원을 잘 정의되게(well-defined) 만든다. Rank-Nullity 정리는 이 차원 개념으로 행렬의 구조를 정량화한다.</p>
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 22에서 기저를 정의했는데, 한 공간의 기저는 <strong>여러 개</strong> 있을 수 있다. 그렇다면 "이 공간의 크기"를 말하려 할 때 <strong>어느 기저를 기준으로</strong> 삼아야 하는가?</p>
+        <p>다행히 그럴 필요가 없다. <strong>같은 공간의 모든 기저는 벡터 개수가 항상 같다</strong>는 정리가 성립하기 때문이다. 덕분에 차원(dimension)이 잘 정의되고(well-defined), "벡터공간을 기술하는 데 필요한 최소한의 벡터 개수"라는 뜻을 갖는다. 또 동형사상(isomorphism)은 차원이 같은 공간끼리는 본질적으로 구별되지 않음을 보여주며, Rank-Nullity 정리는 이 차원 개념으로 행렬의 구조를 정량화한다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 동형사상과 좌표 사상의 활용, 차원의 정의와 well-definedness, 차원에 관한 주요 정리, Rank-Nullity 정리.</p>
       </div>
+
 
       <h3>1. 동형사상 (Isomorphism)</h3>
       <div class="def-block">
@@ -5384,16 +5334,7 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
         <p>예: $A$가 $3 \times 5$ 행렬이고 rank $A = 2$이면 nullity $A = 5 - 2 = 3$.</p>
       </div>
 
-      <div class="deepdive-block">
-        <p class="deepdive-label">📐 개념 심화 — 차원의 의미와 Rank-Nullity</p>
-        <p class="deepdive-intro"><strong>차원은 벡터공간의 "자유도"를 수치로 요약한 것이다.</strong> Rank-Nullity 정리는 $A\mathbf{x} = \mathbf{b}$의 구조를 한 줄로 요약한다: 행렬의 $n$개 열 중 일부는 Col A를 구성하고(rank), 나머지는 Nul A의 자유도를 결정한다(nullity). 둘을 합치면 항상 $n$.</p>
-        <div class="example-block">
-          <div class="label">Rank-Nullity 활용 예</div>
-          <p>$A$가 $7 \times 9$ 행렬이고 $\text{Nul}\, A$의 기저가 2개 벡터라면?</p>
-          <p class='sol-step'>nullity $A = 2$ $\Rightarrow$ rank $A = 9 - 2 = 7$</p>
-          <p>즉 Col $A = \mathbb{R}^7$ (모든 행이 pivot) — $A\mathbf{x} = \mathbf{b}$는 모든 $\mathbf{b} \in \mathbb{R}^7$에 대해 consistent.</p>
-        </div>
-      </div>
+      
 
       <div class="pdf-ref">📄 <strong>교재 PDF 참고:</strong> <code>Class#23_dimension_handout.pdf</code> — <strong>pp. 1–3 전체</strong><br><span class="pdf-ref-detail">p.1 동형사상 정의 &amp; 예시 · p.2 차원 정의, 표준 예시, dim H 계산 · p.3 기저 확장 정리, Rank-Nullity</span><br><span class="tb-ref">📘 <strong>Lay 교재:</strong> <strong>§4.5 The Dimension of a Vector Space</strong> — <strong>pp. 264–272</strong><span class="tb-ref-detail"> (dimension, rank-nullity theorem)</span></span></div>
 
@@ -5525,6 +5466,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Change of Basis (기저 변환)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>Class 22~23에서 기저를 고르면 좌표가 정해진다는 것을 보았다. 그런데 기저는 유일하지 않다 — <strong>같은 벡터가 어떤 기저를 쓰느냐에 따라 전혀 다른 좌표</strong>를 갖는다.</p>
+        <p>그러면 자연스러운 질문이 생긴다: 기저 $\mathcal{B}$에서의 좌표를 알 때, 기저 $\mathcal{S}$에서의 좌표는 어떻게 구하는가? 답은 <strong>행렬 곱 한 번</strong>이다. $\mathcal{B}$의 각 벡터를 $\mathcal{S}$-좌표로 적어 열에 나열한 기저 변환 행렬이 그 역할을 한다. 이 "좌표계를 바꾸면 같은 대상이 다르게 보인다"는 관점은 선형대수 2의 대각화에서 <em>행렬을 가장 단순하게 만드는 좌표계를 찾는</em> 아이디어로 직결된다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> 기저 변환 행렬 $M_{\mathcal{S}\leftarrow\mathcal{B}}$의 정의와 구성, 변환 공식과 역행렬 관계, 추상 벡터공간과 $\mathbb{R}^2$에서의 계산 예시.</p>
+      </div>
+
 
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
@@ -5681,6 +5629,13 @@ LU 방법:      LU구하기 + 28 × 10 = LU + 280 flops</pre>
       Row Space of A (행 공간)
     </div>
     <div class="section-body">
+      <div class="lead-block">
+        <p class="lead-label">들어가며 — 어떤 맥락에서 나온 개념인가</p>
+        <p>지금까지 행렬을 <strong>열의 모음</strong>으로 봐 왔다($\mathrm{Col}\,A$, $\mathrm{Nul}\,A$). 같은 행렬을 <strong>행의 모음</strong>으로 보면 $\mathrm{Row}\,A$라는 또 하나의 부분공간이 나온다.</p>
+        <p>여기서 미묘하지만 결정적인 <strong>비대칭</strong>이 드러난다 — 행 축소를 하면 $\mathrm{Row}\,A$는 <strong>보존되지만</strong> $\mathrm{Col}\,A$는 <strong>바뀐다</strong>. 행 연산은 행끼리 섞는 조작이므로 행이 만드는 공간은 그대로지만, 열벡터 자체는 달라지기 때문이다. 이 차이를 정확히 이해하는 것이 기저를 올바르게 구하는 열쇠다 — $\mathrm{Row}\,A$의 기저는 축소된 행렬에서 그대로 읽지만, $\mathrm{Col}\,A$의 기저는 <em>원래 행렬</em>의 pivot column에서 가져와야 한다.</p>
+        <p><strong>이 단원에서 다루는 것:</strong> $\mathrm{Row}\,A$의 정의, 행 축소에서 $\mathrm{Col}\,A$와 $\mathrm{Row}\,A$가 겪는 차이, $\mathrm{Row}\,A$의 기저 구하기, Rank-Nullity 응용, IMT 확장 조건 (m)–(r).</p>
+      </div>
+
 
       <!-- ★ 핵심 요약 -->
       <div class="note-block">
