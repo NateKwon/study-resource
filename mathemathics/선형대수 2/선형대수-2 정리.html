@@ -3146,7 +3146,7 @@
       <div class="thm-block">
         <div class="label">정리</div>
         <p>실대칭행렬의 모든 고유값은 <strong>실수</strong>이다.</p>
-        <p><em>증명:</em> $A=A^T$가 실 $n\times n$ 행렬이고 복소 고유값 $\lambda=\alpha+i\beta$ ($\beta\ne0$으로 가정)를 갖는다고 하자. Class 5의 복소 고유값 이론에 의해 대응하는 고유벡터 역시 복소벡터 $x=u+iv$ ($u,v\in\mathbb{R}^n$)이다. $\bar x^T$(켤레전치)를 이용하면</p>
+        <p><em>증명:</em> $A=A^T$가 real $n\times n$ 행렬이고 복소 고유값 $\lambda=\alpha+i\beta$ ($\beta\ne0$으로 가정)를 갖는다고 하자. Class 5의 복소 고유값 이론에 의해 대응하는 고유벡터 역시 복소벡터 $x=u+iv$ ($u,v\in\mathbb{R}^n$)이다. $\bar x^T$(켤레전치)를 이용하면</p>
         <p class="sol-step">$\bar x^TAx = \bar x^T(\lambda x)=\lambda(\bar x^Tx) = \lambda\|x\|^2$</p>
         <p>이고, 한편 $A$가 실대칭이므로 $\overline{\bar x^TAx}=x^TA\bar x = x^TA^T\bar x$... 핵심은 $\bar x^TAx$가 그 자신의 켤레전치와 같다는 것이다($A=A^T$이고 $A$가 실수이므로 $(\bar x^TAx)^*=x^TA^T\bar x^{*T}$를 정리하면 결국 $\bar x^TAx$는 실수임이 드러난다). $\|x\|^2=\bar x^Tx$ 역시 양의 실수이므로, $\lambda=\dfrac{\bar x^TAx}{\|x\|^2}$는 실수(허수부 $\beta=0$)여야 한다 — 가정과 모순. 따라서 모든 고유값은 실수다. $\square$</p>
       </div>
@@ -3164,10 +3164,10 @@
 
       <h3>3. 대칭행렬의 고유벡터·고유공간 구조</h3>
       <div class="thm-block">
-        <div class="label">정리 모음 — 모든 실 $n\times n$ 대칭행렬 $A$에 대해</div>
+        <div class="label">정리 모음 — 모든 real $n\times n$ 대칭행렬 $A$에 대해</div>
         <p class="sol-step">(a) $A$는 $n$개의 <strong>선형독립인</strong> 고유벡터를 갖는다.</p>
         <p class="sol-step">(b) $A$의 모든 고유값에 대해, <strong>기하 중복도 $=$ 대수 중복도</strong>이다. (일반 행렬에서는 기하 $\le$ 대수였지만(Class 3), 대칭행렬은 항상 등호가 성립한다.)</p>
-        <p class="sol-step">(c) 모든 실 $n\times n$ 대칭행렬은 $n$개의 <strong>정규직교</strong> 고유벡터를 갖는다.</p>
+        <p class="sol-step">(c) 모든 real $n\times n$ 대칭행렬은 $n$개의 <strong>정규직교</strong> 고유벡터를 갖는다.</p>
         <p class="sol-step">(d) 고유값 $\lambda$ 하나를 고정하고 $W=\operatorname{Nul}(A-\lambda I)$(즉 $\lambda$에 대응하는 고유공간)라 하면, $W=\operatorname{Span}\{\lambda$에 대응하는 고유벡터들$\}$이고 $W^\perp=\operatorname{Span}\{$다른 모든 고유값에 대응하는 고유벡터들$\}$이다.</p>
         <p class="sol-step">(e) <strong>서로 다른 고유값</strong>에 대응하는 고유공간들은 <strong>서로 직교</strong>한다. 즉 서로 다른 고유값에 대응하는 고유벡터들은 <strong>직교</strong>한다.</p>
         <p style="color:#555;">👉 (a)~(c)는 스펙트럼 정리 $U^TAU=D$로부터 바로 나온다 — $U$의 열이 곧 그 $n$개의 정규직교 고유벡터다. (e)는 서로 다른 고유값의 고유벡터는 원래부터 선형독립(Class 3)인데, 대칭행렬에서는 한 걸음 더 나아가 <strong>직교</strong>하기까지 한다는 뜻이다.</p>
@@ -3881,7 +3881,7 @@
       <h3>4. 핵심 보조정리 — $Av^{(i)}$들의 기하</h3>
       <div class="thm-block">
         <div class="label">정리</div>
-        <p>실 $m\times n$ 행렬 $A$가 특이값 $\sigma_1,\ldots,\sigma_n$을 가질 때, $\mathbb{R}^n$의 <strong>정규직교</strong>기저 $v^{(1)},\ldots,v^{(n)}$ (바로 $A^TA$의 정규직교 고유벡터들)이 존재하여:</p>
+        <p>real $m\times n$ 행렬 $A$가 특이값 $\sigma_1,\ldots,\sigma_n$을 가질 때, $\mathbb{R}^n$의 <strong>정규직교</strong>기저 $v^{(1)},\ldots,v^{(n)}$ (바로 $A^TA$의 정규직교 고유벡터들)이 존재하여:</p>
         <p class="sol-step">(a) 벡터 $Av^{(1)},\ldots,Av^{(n)}$은 서로 <strong>직교</strong>한다.</p>
         <p class="sol-step">(b) $\|Av^{(i)}\|=\sigma_i$ &nbsp;($i=1,\ldots,n$).</p>
         <p><em>증명 (a):</em> $i\ne j$일 때, $A^TAv^{(j)}=\lambda_jv^{(j)}$를 이용하면</p>
