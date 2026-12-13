@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선형대수 2 필기 모음</title>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --border: #e8e4dd;
+      --accent: #2c5f8a;
+      --accent-light: #e8f0f7;
+      --text: #1a1a1a;
+      --text-sub: #555;
+      --text-muted: #888;
+      --nav-w: 260px;
+      --radius: 8px;
+      --shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--nav-w);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 0 0 24px;
+      z-index: 100;
+    }
+    #nav-header {
+      padding: 20px 16px 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      position: sticky;
+      top: 0;
+    }
+    #nav-header span { font-weight: 400; opacity: 0.75; font-size: 12px; display: block; margin-top: 2px; }
+    #nav ul { list-style: none; padding: 8px 0; }
+    #nav ul li a {
+      display: block;
+      padding: 6px 16px;
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 13px;
+      border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+    #nav ul li a:hover,
+    #nav ul li a.active {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+    #nav ul li a.missing { color: #bbb; }
+    #nav-section-label {
+      padding: 12px 16px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+    }
+    /* ── 시험범위 시작 표시 ── */
+    .exam-divider {
+      list-style: none;
+      height: 2px;
+      background: #e74c3c;
+      border-radius: 1px;
+      margin: 12px 16px 6px;
+    }
+
+    /* ── MAIN ── */
+    #main {
+      margin-left: var(--nav-w);
+      padding: 40px 48px 80px;
+      max-width: 1000px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 6px;
+    }
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 16px;
+    }
+    .section-header {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .section-header .class-num {
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px;
+      padding: 1px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+    .section-header .open-pdf {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 20px;
+      padding: 3px 11px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .section-header .open-pdf:hover { background: rgba(255,255,255,0.3); }
+
+    /* ── PDF 렌더링 영역 ── */
+    .pdf-stage {
+      padding: 0;
+      min-height: 420px;
+      background: #f4f4f2;
+    }
+    .pdf-page {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .pdf-page:last-child { border-bottom: none; }
+    .pdf-status {
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .pdf-status .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid #d8d8d8;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: -4px;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pdf-status a { color: var(--accent); }
+    .pdf-status.error { color: #c0392b; }
+
+    .no-file {
+      padding: 46px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      background: #fcfcfb;
+    }
+
+    .top-note {
+      background: #f6f8fb;
+      border-left: 4px solid #90a4bd;
+      border-radius: 6px;
+      padding: 13px 16px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    .top-note strong { color: var(--accent); }
+    .top-note a { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      #nav { display: none; }
+      #main { margin-left: 0; padding: 20px 14px 60px; }
+      .section-header { font-size: 14px; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav">
+  <div id="nav-header">
+    선형대수 2 필기
+    <span>Linear Algebra II · Handwritten</span>
+  </div>
+  <ul>
+    <li><div id="nav-section-label">고유값의 정의와 계산</div></li>
+    <li><a href="#c1">Class 1 · Eigenvalues &amp; Eigenvectors</a></li>
+    <li><a href="#c2">Class 2 · Characteristic Equation</a></li>
+    <li><div id="nav-section-label">대각화와 그 응용</div></li>
+    <li><a href="#c3">Class 3 · Diagonalization</a></li>
+    <li><a href="#c4">Class 4 · Eigenvectors &amp; Linear Transformations</a></li>
+    <li><div id="nav-section-label">복소 고유값</div></li>
+    <li><a href="#c5">Class 5 · Complex Eigenvalues</a></li>
+    <li><div id="nav-section-label">응용 — 동역학계 &amp; 미분방정식</div></li>
+    <li><a href="#c6">Class 6 · Discrete Dynamical Systems</a></li>
+    <li><a href="#c7">Class 7 · Applications to DE</a></li>
+    <li><a href="#c8">Class 8 · Matrix Exponential</a></li>
+    <li><a href="#c9">Class 9 · The Power Method</a></li>
+    <li><div id="nav-section-label">직교성</div></li>
+    <li><a href="#c10">Class 10 · Orthogonality</a></li>
+    <li><a href="#c11">Class 11 · Orthogonal Sets</a></li>
+    <li class="exam-divider"></li>
+    <li><a href="#c12">Class 12 · Orthogonal Projections</a></li>
+    <li><a href="#c13">Class 13 · Gram-Schmidt Process</a></li>
+    <li><div id="nav-section-label">최소제곱법과 응용</div></li>
+    <li><a href="#c14">Class 14 · Least-Squares Problems</a></li>
+    <li><a href="#c15">Class 15 · Applications</a></li>
+    <li><div id="nav-section-label">일반적인 내적공간</div></li>
+    <li><a href="#c16">Class 16 · Inner Product Spaces</a></li>
+    <li><div id="nav-section-label">대칭행렬의 직교 대각화</div></li>
+    <li><a href="#c17">Class 17 · Schur's Theorem</a></li>
+    <li><a href="#c18">Class 18 · The Spectral Theorem</a></li>
+    <li><div id="nav-section-label">복소수로의 일반화</div></li>
+    <li><a href="#c19">Class 19 · Schur's Theorem (Complex/General)</a></li>
+    <li><div id="nav-section-label">이차형식</div></li>
+    <li><a href="#c20">Class 20 · Quadratic Forms</a></li>
+    <li><div id="nav-section-label">특이값 분해</div></li>
+    <li><a href="#c21">Class 21 · Singular Value Decomposition</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<main id="main">
+
+  <h1 class="page-title">선형대수 2 필기 모음</h1>
+  <p class="page-subtitle">Class #1~21 · 개념 핸드아웃 필기본(answer) 전체 모아보기</p>
+
+  <div class="top-note">
+    <p>개념 폴더의 <strong>필기본 PDF(<code>_answer</code>)</strong>를 한 페이지에 모은 것이다. 왼쪽 목차에서 Class를 누르면 해당 자료로 이동하며, 모든 페이지가 이어져 있어 그대로 스크롤해 읽을 수 있다.</p>
+    <p style="margin-top:6px;color:#666;">※ 각 자료는 화면에 들어올 때 불러온다(전체 약 29MB). 정리 노트는 <a href="선형대수-2 정리.html">선형대수-2 정리.html</a> 참고.</p>
+  </div>
+
+  <div class="section" id="c1">
+    <div class="section-header">
+      <span class="class-num">Class 1</span>
+      고유값과 고유벡터 (Eigenvalues and Eigenvectors)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%231-eigenvector_eigenvalue_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%231-eigenvector_eigenvalue_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c2">
+    <div class="section-header">
+      <span class="class-num">Class 2</span>
+      특성방정식 (Characteristic Equation)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%232-characteristic_equation_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%232-characteristic_equation_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c3">
+    <div class="section-header">
+      <span class="class-num">Class 3</span>
+      대각화 (Diagonalization)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%233-diagonalization_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%233-diagonalization_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c4">
+    <div class="section-header">
+      <span class="class-num">Class 4</span>
+      고유벡터와 선형변환 (Eigenvectors and Linear Transformations)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%234-Eigenvectors_and_Linear_Transformations_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%234-Eigenvectors_and_Linear_Transformations_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c5">
+    <div class="section-header">
+      <span class="class-num">Class 5</span>
+      복소 고유값 (Complex Eigenvalues)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%235-complex_eigenvalues_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%235-complex_eigenvalues_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c6">
+    <div class="section-header">
+      <span class="class-num">Class 6</span>
+      이산 동역학계 (Discrete Dynamical Systems)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%236-Discrete_Dynamical_Systems_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%236-Discrete_Dynamical_Systems_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c7">
+    <div class="section-header">
+      <span class="class-num">Class 7</span>
+      미분방정식에의 응용 (Applications to Differential Equations)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%237-Applications_to_DE_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%237-Applications_to_DE_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c8">
+    <div class="section-header">
+      <span class="class-num">Class 8</span>
+      행렬지수함수 (Matrix Exponential)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%238-matrix_exponential_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%238-matrix_exponential_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c9">
+    <div class="section-header">
+      <span class="class-num">Class 9</span>
+      거듭제곱법 (The Power Method)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%239-Power_method_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%239-Power_method_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c10">
+    <div class="section-header">
+      <span class="class-num">Class 10</span>
+      직교성 (Orthogonality)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2310-orthogonality_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2310-orthogonality_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c11">
+    <div class="section-header">
+      <span class="class-num">Class 11</span>
+      직교집합 (Orthogonal Sets)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2311-orthogonal_set_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2311-orthogonal_set_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c12">
+    <div class="section-header">
+      <span class="class-num">Class 12</span>
+      직교 투영 (Orthogonal Projections)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2312-orthogonal_proj_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2312-orthogonal_proj_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c13">
+    <div class="section-header">
+      <span class="class-num">Class 13</span>
+      Gram-Schmidt Process
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2313-GS_process_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2313-GS_process_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c14">
+    <div class="section-header">
+      <span class="class-num">Class 14</span>
+      최소제곱문제 (Least-Squares Problems)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2314-least_squares_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2314-least_squares_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c15">
+    <div class="section-header">
+      <span class="class-num">Class 15</span>
+      응용 (Applications)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2315-applications_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2315-applications_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c16">
+    <div class="section-header">
+      <span class="class-num">Class 16</span>
+      내적공간 (Inner Product Spaces)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2316-inner_product_space_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2316-inner_product_space_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c17">
+    <div class="section-header">
+      <span class="class-num">Class 17</span>
+      슈어 정리 (Schur's Theorem)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2317_schur_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2317_schur_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c18">
+    <div class="section-header">
+      <span class="class-num">Class 18</span>
+      스펙트럼 정리 (The Spectral Theorem)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2318_spectral_theorem_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2318_spectral_theorem_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c19">
+    <div class="section-header">
+      <span class="class-num">Class 19</span>
+      일반 슈어 정리 (Schur's Theorem — Complex/General)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2319_complex_schur_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2319_complex_schur_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c20">
+    <div class="section-header">
+      <span class="class-num">Class 20</span>
+      이차형식 (Quadratic Forms)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2320_quadratic_forms_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2320_quadratic_forms_handout_answer.pdf"></div>
+  </div>
+
+  <div class="section" id="c21">
+    <div class="section-header">
+      <span class="class-num">Class 21</span>
+      특이값 분해 (Singular Value Decomposition)
+      <a class="open-pdf" target="_blank" href="선형대수 2 개념/Class%2321_SVD_handout_answer.pdf">PDF 원본 ↗</a>
+    </div>
+    <div class="pdf-stage" data-pdf="선형대수 2 개념/Class%2321_SVD_handout_answer.pdf"></div>
+  </div>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  // ── PDF.js 설정 ──
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function setStatus(stage, html, isError) {
+    let el = stage.querySelector('.pdf-status');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'pdf-status';
+      stage.appendChild(el);
+    }
+    el.className = 'pdf-status' + (isError ? ' error' : '');
+    el.innerHTML = html;
+  }
+
+  async function renderPdf(stage) {
+    const url = stage.dataset.pdf;
+    setStatus(stage, '<span class="spinner"></span>필기본을 불러오는 중…');
+    try {
+      const pdf = await pdfjsLib.getDocument(url).promise;
+      const width = stage.clientWidth || 800;
+      const frag = document.createDocumentFragment();
+      const canvases = [];
+
+      // 먼저 캔버스 자리를 잡아 레이아웃이 한 번에 결정되게 한다
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * DPR });
+        const canvas = document.createElement('canvas');
+        canvas.className = 'pdf-page';
+        canvas.width = Math.floor(vp.width);
+        canvas.height = Math.floor(vp.height);
+        frag.appendChild(canvas);
+        canvases.push({ page, canvas, vp });
+      }
+      const status = stage.querySelector('.pdf-status');
+      if (status) status.remove();
+      stage.style.minHeight = '0';
+      stage.appendChild(frag);
+
+      for (const { page, canvas, vp } of canvases) {
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      }
+    } catch (err) {
+      setStatus(stage,
+        '필기본을 불러오지 못했습니다. ' +
+        '<a href="' + url + '" target="_blank">PDF 직접 열기 ↗</a>', true);
+      console.error(url, err);
+    }
+  }
+
+  // ── 화면에 들어올 때만 불러오기 (전체 약 29MB) ──
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        io.unobserve(e.target);
+        renderPdf(e.target);
+      }
+    });
+  }, { rootMargin: '800px 0px' });
+
+  document.querySelectorAll('.pdf-stage').forEach((s) => io.observe(s));
+
+  // ── 목차 활성 링크 표시 ──
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('#nav ul li a');
+
+  function updateActiveLink() {
+    let current = '';
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= 120) current = section.id;
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink();
+
+  // ── 목차 클릭 시 부드럽게 이동 ──
+  navLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>

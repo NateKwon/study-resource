@@ -1,0 +1,8 @@
+# 바이너리 파일은 줄바꿈(CRLF/LF) 변환을 하지 않는다.
+# git이 내용으로 바이너리 여부를 추정하다 실패하면 PDF가 손상될 수 있어 명시한다.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.zip   binary
