@@ -406,10 +406,18 @@
     el.nextElementSibling.classList.toggle('open');
   }
 
+  let hoveredAudio = null;
+  let lastAudio = null;
+
   document.querySelectorAll('.audio-item').forEach(item => {
     const audio = item.querySelector('audio');
     const speedLabel = item.querySelector('.speed-label');
     if (!audio) return;
+
+    item.addEventListener('mouseenter', () => { hoveredAudio = audio; });
+    item.addEventListener('mouseleave', () => { if (hoveredAudio === audio) hoveredAudio = null; });
+    audio.addEventListener('play', () => { lastAudio = audio; });
+    audio.addEventListener('pause', () => { lastAudio = audio; });
 
     item.querySelectorAll('[data-seek]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -424,6 +432,28 @@
         if (speedLabel) speedLabel.textContent = rate.toFixed(1) + 'x';
       });
     });
+  });
+
+  function getTargetAudio() {
+    for (const item of document.querySelectorAll('.audio-item')) {
+      const audio = item.querySelector('audio');
+      if (audio && !audio.paused) return audio;
+    }
+    return hoveredAudio || lastAudio;
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' && e.code !== 'ArrowLeft' && e.code !== 'ArrowRight') return;
+    const target = getTargetAudio();
+    if (!target) return;
+    e.preventDefault();
+    if (e.code === 'Space') {
+      if (target.paused) target.play(); else target.pause();
+    } else if (e.code === 'ArrowLeft') {
+      target.currentTime = Math.max(0, target.currentTime - 2);
+    } else if (e.code === 'ArrowRight') {
+      target.currentTime = target.currentTime + 2;
+    }
   });
 </script>
 </body>
